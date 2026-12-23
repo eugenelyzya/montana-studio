@@ -1,0 +1,10 @@
+# Local previews and archived 3D prototype
+/preview*.jpg
+/portfolio-*.jpg
+/Montana.glb
+/montana-texture.js
+/montana.js
+/three.min.js
+/three-LICENSE.txt
+/Anton.ttf
+/Anton-OFL.txt
