@@ -382,3 +382,50 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 @media(prefers-reduced-motion:reduce){
   .partner,.partner:hover,.partner:hover img,.partner.tracking figure{transform:none}
 }
+
+/* Language picker stays reachable on both rows of the compact header. */
+header{z-index:5}
+header nav{margin-inline:auto}
+header .pill,header .logo{white-space:nowrap}
+.language{position:relative;flex:none}
+.language button{display:flex;align-items:center;gap:9px;background:none;border:0;color:var(--cream);font:600 14px Onest,sans-serif}
+.language button:focus-visible{outline-offset:1px}
+#language-toggle{border:1px solid var(--line);border-radius:30px;padding:0 15px;min-height:46px}
+#language-toggle svg:first-child{color:#72e6ae}
+#language-toggle svg:last-child{transition:transform .2s}
+#language-toggle[aria-expanded=true],#language-toggle:hover{border-color:#76eaa9;background:#282035}
+#language-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#language-list{position:absolute;right:0;top:calc(100% + 9px);width:208px;padding:7px;border:1px solid #a785d066;border-radius:19px;background:linear-gradient(145deg,#2a2237,#18151f);box-shadow:0 14px 44px #090611a8}
+#language-list button{width:100%;padding:12px;border-radius:12px;min-height:45px}
+#language-list button span{font:600 11px Unbounded;color:#c89aff;min-width:29px;text-align:left}
+#language-list button:hover{background:#b78bf51c}
+#language-list button[aria-pressed=true]{background:#60eba716;color:#84f2b8}
+#language-list button[aria-pressed=true] span{color:inherit}
+#language-list button[aria-pressed=true]:after{content:'';width:10px;height:5px;border-bottom:2px solid currentColor;border-left:2px solid currentColor;transform:rotate(-45deg);margin-left:auto;margin-top:-3px}
+html:not(:lang(ru)) .tagline{font-size:min(2.05vw,42px)}
+html:not(:lang(ru)) #works h2{font-size:min(6.1vw,120px)}
+@media(min-width:761px) and (max-width:1000px){
+  header{gap:10px}
+  header nav{font-size:14px;gap:14px}
+  header .pill{padding:13px 15px;font-size:13px}
+  #language-toggle{gap:6px;padding:0 11px;min-height:42px}
+  html:not(:lang(ru)) .tagline{font-size:1.92vw}
+}
+@media(max-width:760px){
+  header{display:grid;grid-template-columns:1fr auto;height:auto;row-gap:6px;column-gap:6px;padding:10px 0 8px}
+  header .logo{grid-area:1/1;justify-self:start}
+  header .pill{grid-area:1/2;justify-self:end}
+  header nav{grid-area:2/1/3/3;margin:0;width:auto;justify-content:space-between;margin-right:100px;gap:6px}
+  header .language{grid-area:2/2;justify-self:end}
+  #language-toggle{min-height:38px;font-size:13px;padding:0 11px;gap:7px}
+  #language-toggle svg:first-child{width:17px}
+  html:not(:lang(ru)) .tagline{font-size:clamp(15px,4.35vw,22px);max-width:67%}
+  html:not(:lang(ru)) #works h2{font-size:clamp(26px,7.5vw,46px)}
+  html:lang(cnr) #selected-partner small{max-width:13ch}
+}
+@media(max-width:380px){
+  header .pill{font-size:11px;padding:11px 10px}
+  header nav{margin-right:90px;font-size:13px}
+  #language-toggle{gap:5px;padding:0 8px}
+  .portfolio .row .pill{padding-inline:10px}
+}

@@ -119,6 +119,7 @@ function buildTitle(){
 
 function splitHeadings(){
   for(const el of document.querySelectorAll('h2')){
+    if(el.querySelector('.word'))continue
     el.setAttribute('aria-label',el.textContent)
     let phase=0
     for(const text of [...el.childNodes]){
@@ -143,6 +144,10 @@ function splitHeadings(){
 
 drawTunnel()
 splitHeadings()
+document.addEventListener('studio:language',()=>{
+  repeat.replaceChildren(...[...track.firstElementChild.childNodes].map(node=>node.cloneNode(true)))
+  splitHeadings()
+})
 document.fonts.load('900 300px Unbounded','MONTANA').then(faces=>{
   if(faces.length)buildTitle()
 }).catch(()=>{ /* Keep the SVG wordmark if the local font is unavailable. */ })
