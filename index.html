@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montana Studio — дизайн и разработка сайтов</title>
-<link rel="stylesheet" href="studio.css?v=1c2a44f">
+<link rel="stylesheet" href="studio.css?v=depth-01">
 <header id="top"><a class="logo" href="#top">Montana Studio</a><nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav><a class="pill" href="#brief">Обсудить проект　↗</a></header>
 <main>
-<div class="stage"><canvas class="waves" aria-hidden="true"></canvas>
+<div class="stage"><div class="tunnel" aria-hidden="true"></div>
 <h1 aria-label="Montana"><svg viewBox="0 0 1200 247" aria-hidden="true"><text x="-3" y="218" textLength="1206" lengthAdjust="spacingAndGlyphs">MONTANA</text></svg><span class="liquid" aria-hidden="true"></span></h1>
 <div class="explorer"><img src="explorer-violet.webp" alt="Улыбающаяся путешественница в фиолетовой куртке" width="1024" height="1536" draggable="false" fetchpriority="high"></div>
 <div class="speech"><strong>Привет!</strong> Как ты? Я считаю, что сайт должен внушать человеку настроение, а не просто говорить об услугах. А ты что думаешь?</div><div class="tagline"><small>Веб-студия</small>Дизайн и разработка<br>сайтов для бизнеса</div>
@@ -56,6 +56,6 @@ const field=document.querySelector('textarea'),statusLine=document.querySelector
 field.value='Тип сайта — '+String.fromCharCode(10)+'О компании — '+String.fromCharCode(10)+'Цель сайта — '+String.fromCharCode(10)+'Ссылки и примеры — '
 field.oninput=()=>statusLine.textContent=''
 document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);statusLine.textContent='Заявка скопирована.'}catch{field.select();statusLine.textContent='Скопируйте выделенный текст вручную.'}}
-</script><script src="motion.js?v=1c2a44f"></script></html>
+</script><script src="motion.js?v=depth-01"></script><script src="chrome-art.js?v=depth-01"></script></html>
 
 

@@ -3,35 +3,69 @@ const repeat = track.firstElementChild.cloneNode(true)
 repeat.setAttribute('aria-hidden','true')
 track.append(repeat)
 
-// Build the contours just once. Their CSS layer moves independently of the portrait.
-function drawContours(){
-  const canvas = document.querySelector('.waves')
-  canvas.width = 1440
-  canvas.height = 900
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-  const gradient = ctx.createLinearGradient(0,0,1440,540)
-  gradient.addColorStop(0,'#64e9a2')
-  gradient.addColorStop(.33,'#c578ff')
-  gradient.addColorStop(.62,'#50dc89')
-  gradient.addColorStop(1,'#ac71ff')
-  ctx.strokeStyle = gradient
-  const {sin,cos,PI} = Math
-  for(let i=0;i<35;i++){
-    const r = .12 + i*.017
-    ctx.globalAlpha = (.156+.085*cos(i*.91))*sin(PI*i/35)
-    ctx.lineWidth = 1.15+.6*cos(i*.65)
-    ctx.beginPath()
-    for(let j=0;j<=180;j++){
-      const a = j*PI/90
-      const f = r*(1+.112*sin(a*3+r*7)+.07*sin(a*5-r*9)+.026*cos(8*a+r*11))
-      ctx.lineTo(720+1440*f*cos(a),490+1161*f*sin(a))
+// Cached perspective sections of a twisting tube. Each depth band has its own
+// vanishing point offset and motion, so pointer travel reveals the far wall.
+function drawTunnel(){
+  const tunnel=document.querySelector('.tunnel')
+  const {sin,cos,PI}=Math
+  const small=innerWidth<760
+  const w=small?720:1600,h=small?920:980
+  for(let band=0;band<3;band++){
+    const sheet=document.createElement('canvas')
+    sheet.width=w
+    sheet.height=h
+    const ctx=sheet.getContext('2d')
+    if(!ctx)return
+    const surface=(u,z)=>{
+      const a=u+z*.41
+      const r=(1+.11*sin(3*u+z)+.07*cos(5*u-z*.6)+.035*sin(8*u+z*2))/(1+z)
+      return [w*(.49+.09*sin(z*1.62)+.91*r*cos(a)),h*(.52+.11*cos(z*1.2)+1.05*r*sin(a))]
     }
-    ctx.closePath()
-    ctx.stroke()
+    const gradient=ctx.createLinearGradient(w*.12,0,w*.9,h*.78)
+    for(const [offset,color] of [[0,'#65ffd0'],[.26,'#a975ff'],[.53,'#dd9aff'],[.76,'#55ffb4'],[1,'#aa62ff']])gradient.addColorStop(offset,color)
+    ctx.strokeStyle=gradient
+    const begin=[2.55,1.03,.02][band],end=[6.7,2.55,1.03][band]
+    for(let i=0;i<16;i++){
+      const z=begin+(end-begin)*i/16
+      ctx.beginPath()
+      for(let j=0;j<=240;j++)ctx.lineTo(...surface(j*PI/120,z))
+      ctx.closePath()
+      ctx.lineWidth=(small?1:1.35)*(i%5===0?1.65:.83)
+      ctx.globalAlpha=(.29+.14*cos(z*8))*(band===0?.6:1)
+      if(i%5===0){ctx.shadowColor='#9e5dff';ctx.shadowBlur=7}
+      ctx.stroke()
+      ctx.shadowBlur=0
+    }
+    ctx.lineWidth=1
+    for(let j=0;j<48;j++){
+      const u=j*PI/24
+      ctx.globalAlpha=j%4===0?.17:.066
+      ctx.beginPath()
+      for(let k=0;k<=60;k++)ctx.lineTo(...surface(u,begin+(end-begin)*k/60))
+      ctx.stroke()
+      if(j%3===0){
+        const [x,y]=surface(u,begin+(end-begin)*(.5+.4*sin(j*75)))
+        ctx.globalAlpha=.85
+        ctx.fillStyle=j%2?'#cb98ff':'#aaffdc'
+        ctx.beginPath()
+        ctx.arc(x,y,1.6,0,2*PI)
+        ctx.fill()
+      }
+    }
+    ctx.globalAlpha=1
+    ctx.globalCompositeOperation='destination-in'
+    for(const [dx,dy] of [[w,0],[0,h]]){
+      const edge=ctx.createLinearGradient(0,0,dx,dy)
+      edge.addColorStop(0,'transparent')
+      edge.addColorStop(.09,'black')
+      edge.addColorStop(.91,'black')
+      edge.addColorStop(1,'transparent')
+      ctx.fillStyle=edge
+      ctx.fillRect(0,0,w,h)
+    }
+    tunnel.append(sheet)
   }
 }
-
 // Each glyph is a cached bitmap. Percentage placement follows viewport changes
 // without reallocating the canvases or reading layout on every frame.
 function buildTitle(){
@@ -43,13 +77,13 @@ function buildTitle(){
   const font = '900 300px Unbounded'
   measure.font = font
   const metrics = [...word].map(ch=>measure.measureText(ch))
-  const gap = 9
+  const gap = 13
   const widths = metrics.map(m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight)
   const total = widths.reduce((a,b)=>a+b) + gap*(word.length-1)
   const height = Math.max(...metrics.map(m=>m.actualBoundingBoxAscent+m.actualBoundingBoxDescent))
   let left = 0
   for(const [i,ch] of [...word].entries()){
-    const pad = 10
+    const pad = 16
     const canvas = document.createElement('canvas')
     canvas.width = Math.ceil(widths[i]+2*pad)
     canvas.height = Math.ceil(height*1.57)
@@ -60,10 +94,23 @@ function buildTitle(){
     ctx.font = font
     const x = pad+metrics[i].actualBoundingBoxLeft
     const y = (canvas.height-height)/2+metrics[i].actualBoundingBoxAscent
-    for(const [color,dx,dy] of [['#28bb72',5,5],['#ae60ff',-5,-3],['#f2effb',0,0]]){
-      ctx.fillStyle = color
-      ctx.fillText(ch,x+dx,y+dy)
+    // Shade 20 depth slices once, with two narrow specular highlights.
+    const metal=ctx.createLinearGradient(x,y-height,x+widths[i]*.74,y)
+    const colors=['#8b48e2','#471576','#d28bff','#492090','#221137','#24b77a','#beffea','#117050','#a370ff']
+    colors.forEach((color,j)=>metal.addColorStop(j/(colors.length-1),color))
+    const depth=20
+    const offset=(3-i)*3.8
+    for(let d=depth;d>0;d--){
+      ctx.fillStyle=d===depth?'#170f26':metal
+      ctx.fillText(ch,x+offset*d/depth,y+d)
     }
+    const face=ctx.createLinearGradient(0,y-height,0,y)
+    face.addColorStop(0,'#ffffff')
+    face.addColorStop(.66,'#f2effb')
+    face.addColorStop(1,'#e1d9f6')
+    ctx.fillStyle=face
+    ctx.fillText(ch,x,y)
+
     layer.append(canvas)
     left+=widths[i]+gap
   }
@@ -94,7 +141,7 @@ function splitHeadings(){
   }
 }
 
-drawContours()
+drawTunnel()
 splitHeadings()
 document.fonts.load('900 300px Unbounded','MONTANA').then(faces=>{
   if(faces.length)buildTitle()
@@ -106,58 +153,105 @@ const observer = new IntersectionObserver(entries=>{
 },{rootMargin:'64px 0px'})
 document.querySelectorAll('.stage,.strip,section').forEach(el=>observer.observe(el))
 
-// Move the cached field only on pointer input. CSS interpolates between samples.
-if(matchMedia('(hover: hover) and (pointer: fine)').matches){
-  const stage=document.querySelector('.stage')
-  const waves=stage.querySelector('.waves')
-  let lastMove=-Infinity
-  stage.addEventListener('pointermove',event=>{
-    if(event.timeStamp-lastMove<80)return
-    lastMove=event.timeStamp
-    waves.style.translate=((event.clientX/innerWidth-.5)*5).toFixed(2)+'% 0'
-  },{passive:true})
-  stage.addEventListener('pointerleave',()=>{waves.style.translate=''})
+// The portrait is the visual anchor. Only surrounding layers move.
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+const stage=document.querySelector('.stage')
+const tunnel=stage.querySelector('.tunnel')
+const face=stage.querySelector('.liquid')
+const dialogue=stage.querySelector('.speech')
+const disc=stage.querySelector('.badge')
+const screens=document.createElement('div')
+screens.className='screens'
+const portfolio=document.querySelector('.portfolio')
+const projects=[...portfolio.querySelectorAll('article')]
+const panels=projects.map(project=>project.querySelector('.case'))
+const count=portfolio.querySelector('.case-count')
+const number=n=>String(n).padStart(2,'0')
+const tones=['64 164 255','245 155 56','160 98 255','84 137 255','244 74 91']
+let current=0
+portfolio.prepend(screens)
+screens.append(...panels)
+panels.forEach(panel=>{
+  const image=panel.querySelector('img')
+  image.draggable=false
+  panel.style.setProperty('--reflection','url("'+image.getAttribute('src')+'")')
+})
+function positionScreens(){
+  screens.style.setProperty('--light',tones[current])
+  panels.forEach((panel,i)=>{
+    const half=Math.floor(projects.length/2)
+    const slot=(i-current+projects.length+half)%projects.length-half
+    panel.dataset.slot=slot
+    panel.inert=slot!==0
+    panel.setAttribute('aria-hidden',String(slot!==0))
+
+  })
 }
-
-const portfolio = document.querySelector('.portfolio')
-const projects = [...portfolio.querySelectorAll('article')]
-const count = portfolio.querySelector('.case-count')
-const number = n => String(n).padStart(2, '0')
-let current = 0
-
-function showProject(step) {
-  const previous = projects[current]
-  previous.querySelector('details').open = false
-  previous.hidden = true
-  current = (current + step + projects.length) % projects.length
-  const next = projects[current]
-  next.hidden = false
-  count.firstElementChild.textContent = number(current+1) + ' / ' + number(projects.length)
-  count.lastElementChild.textContent = ' ' + next.querySelector('h3').textContent
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const image = next.querySelector('img')
-    image.getAnimations().forEach(animation => animation.cancel())
-    image.animate([
-      {opacity:.45,translate:(step * 4)+'% 0'},
-      {opacity:1,translate:'0 0'}
-    ],{duration:300,easing:'ease-out'})
-  }
+positionScreens()
+function showProject(step){
+  const previous=projects[current]
+  previous.querySelector('details').open=false
+  previous.hidden=true
+  current=(current+step+projects.length)%projects.length
+  const next=projects[current]
+  next.hidden=false
+  positionScreens()
+  count.firstElementChild.textContent=number(current+1)+' / '+number(projects.length)
+  count.lastElementChild.textContent=' '+next.querySelector('h3').textContent
 }
-
 portfolio.querySelectorAll('[data-step]').forEach(button=>{
   button.addEventListener('click',()=>showProject(Number(button.dataset.step)))
 })
 portfolio.addEventListener('keydown',event=>{
-  if(event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)return
-  if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return
+  if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return
   event.preventDefault()
-  const step = event.key==='ArrowLeft' ? -1 : 1
-  if(projects[current].contains(document.activeElement)){
+  const step=event.key==='ArrowLeft'?-1:1
+  if(!event.target.closest('.case-controls')){
     portfolio.querySelector('[data-step="'+step+'"]').focus({preventScroll:true})
   }
   showProject(step)
 })
+let swipe
+screens.addEventListener('touchstart',event=>{
+  swipe=event.touches.length===1?event.touches[0]:null
+},{passive:true})
+screens.addEventListener('touchend',event=>{
+  if(!swipe)return
+  const end=event.changedTouches[0],dx=end.clientX-swipe.clientX,dy=end.clientY-swipe.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){
+    event.preventDefault()
+    showProject(dx<0?1:-1)
+  }
+  swipe=null
+},{passive:false})
 
+function follow(element,apply){
+  let nextFrame=0
+  element.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||still.matches||nextFrame)return
+    nextFrame=requestAnimationFrame(()=>{
+      nextFrame=0
+      const box=element.getBoundingClientRect()
+      apply((event.clientX-box.left)/box.width-.5,(event.clientY-box.top)/box.height-.5)
+    })
+  },{passive:true})
+  element.addEventListener('pointerleave',()=>{
+    cancelAnimationFrame(nextFrame)
+    nextFrame=0
+    apply(0,0)
+  })
+}
+follow(stage,(x,y)=>{
+  tunnel.style.transform='perspective(1100px) rotateX('+-y*10+'deg) rotateY('+x*13+'deg)'
+  face.style.transform='perspective(1600px) rotateX('+-y*7+'deg) rotateY('+x*6+'deg) translate3d('+-x*19+'px,'+-y*13+'px,0)'
+  dialogue.style.translate=x*16+'px '+y*10+'px'
+  disc.style.translate=x*28+'px '+y*18+'px'
+})
+follow(screens,(x,y)=>{
+  screens.style.setProperty('--pitch',-y*7+'deg')
+  screens.style.setProperty('--yaw',x*9+'deg')
+})
 // Load the four local previews only as the visitor approaches the portfolio.
 const previews = new IntersectionObserver(entries=>{
   if(!entries.some(entry=>entry.isIntersecting))return
