@@ -10,7 +10,7 @@ const fullMotion=new URL(location.href).searchParams.get('motion')==='full'
 if(fullMotion)document.documentElement.classList.add('motion-full')
 const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: reduce)')
 </script>
-<link rel="stylesheet" href="studio.css?v=duo-01">
+<link rel="stylesheet" href="studio.css?v=editorial-01">
 <header id="top">
   <a class="logo" href="#top">Montana Studio</a>
   <nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav>
@@ -77,24 +77,36 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
   <h2 id="partner-heading">Выбрать партнера<em>.</em></h2>
   <div class="partners">
     <article class="partner">
-      <h3>Евгений</h3>
-      <figure><img src="evgeniy.webp" width="960" height="960" alt="Евгений" loading="lazy" decoding="async"></figure>
-      <div><h4>Лайфстори</h4><p>Родился в селе, а стал аристократом. В 2021 году ему предсказали жизнь у моря. Теперь живёт в Будве, туристической столице Черногории. Кайфует и работает.</p></div>
-      <div class="power"><h4>Суперсила</h4><p>Превращает воздух в бизнес-системы. Поможет выстроить и сайт, и сам бизнес.</p></div>
+      <div class="cover">
+        <div class="portrait"><img src="evgeniy.webp" width="960" height="960" alt="Евгений" loading="lazy" decoding="async"></div>
+        <h3><svg viewBox="0 0 400 114" preserveAspectRatio="none"><text x="200" y="99" text-anchor="middle" textLength="372" lengthAdjust="spacingAndGlyphs">Евгений</text></svg></h3>
+        <div class="credit"><span aria-hidden="true">01</span><span class="role">Бизнес-архитектор</span></div>
+      </div>
+      <p class="slogan">Превращает воздух в бизнес.</p>
+      <p class="story">Из села в аристократы. В 2021-м ему предсказали жизнь у моря. Теперь он в Будве. Видимо, предсказания работают.</p>
+      <p class="expertise">Поможет выстроить и сайт, и бизнес, ради которого этот сайт существует.</p>
       <a class="pill" href="#brief" aria-label="Выбрать партнера Евгения">Выбрать партнера <span aria-hidden="true">↗</span></a>
     </article>
     <article class="partner">
-      <h3>Илья</h3>
-      <figure><img src="ilya.webp" width="960" height="960" alt="Илья" loading="lazy" decoding="async"></figure>
-      <div><h4>Лайфстори</h4><p>Уехал из России в Армению, прочувствовал дух провинции и решил не задерживаться. Перебрался в Черногорию и открыл свой бизнес-клуб.</p></div>
-      <div class="power"><h4>Суперсила</h4><p>Находит клиентов и партнёров, даже когда его затягивает чёрная дыра. Поможет сделать сайт и раскрутить его.</p></div>
+      <div class="cover">
+        <div class="portrait"><img src="ilya.webp" width="960" height="960" alt="Илья" loading="lazy" decoding="async"></div>
+        <h3><svg viewBox="0 0 400 114" preserveAspectRatio="none"><text x="200" y="99" text-anchor="middle" textLength="372" lengthAdjust="spacingAndGlyphs">Илья</text></svg></h3>
+        <div class="credit"><span aria-hidden="true">02</span><span class="role">Мастер связей</span></div>
+      </div>
+      <p class="slogan">Найдёт клиента даже в чёрной дыре.</p>
+      <p class="story">Россия. Армения. Черногория. Пока другие искали себя, Илья нашёл людей и открыл собственный бизнес-клуб.</p>
+      <p class="expertise">Знает, как сделать так, чтобы о вашем проекте узнали.</p>
       <a class="pill" href="#brief" aria-label="Выбрать партнера Илью">Выбрать партнера <span aria-hidden="true">↗</span></a>
     </article>
     <article class="partner">
-      <h3>Родион</h3>
-      <figure><img src="rodion.webp" width="960" height="960" alt="Родион" loading="lazy" decoding="async"></figure>
-      <div><h4>Лайфстори</h4><p>Московская жизнь показалась ему слишком скучной. Теперь он в Черногории, где обрёл покой и отказался от смартфона.</p></div>
-      <div class="power"><h4>Суперсила</h4><p>Продумывает каждую деталь. Создаёт сайты и автоматизирует сложные процессы так, чтобы всё работало стабильно.</p></div>
+      <div class="cover">
+        <div class="portrait"><img src="rodion.webp" width="960" height="960" alt="Родион" loading="lazy" decoding="async"></div>
+        <h3><svg viewBox="0 0 400 114" preserveAspectRatio="none"><text x="200" y="99" text-anchor="middle" textLength="372" lengthAdjust="spacingAndGlyphs">Родион</text></svg></h3>
+        <div class="credit"><span aria-hidden="true">03</span><span class="role">Инженер систем</span></div>
+      </div>
+      <p class="slogan">Автоматизирует всё. Даже собственную жизнь.</p>
+      <p class="story">Сбежал от московской скуки в Черногорию. Обрёл покой. Отказался от смартфона. При этом автоматизирует чужую жизнь.</p>
+      <p class="expertise">Продумывает каждую деталь и создаёт системы, которые работают без вашего постоянного участия.</p>
       <a class="pill" href="#brief" aria-label="Выбрать партнера Родиона">Выбрать партнера <span aria-hidden="true">↗</span></a>
     </article>
   </div>
@@ -109,7 +121,7 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
 <label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request" rows="10"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
 <div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
 <output id="status" aria-live="polite"></output></div></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="#top">Наверх ↑</a></footer>
-<script src="locales.js?v=duo-01"></script>
-<script src="language.js?v=lang-01"></script>
+<script src="locales.js?v=editorial-01"></script>
+<script src="language.js?v=editorial-01"></script>
 <script src="brief.js?v=lang-01"></script>
-<script src="motion.js?v=perspective-04"></script><script src="chrome-art.js?v=motion-03"></script><script src="flight.js?v=motion-03"></script><script src="partners.js?v=motion-03"></script></html>
+<script src="motion.js?v=perspective-04"></script><script src="chrome-art.js?v=motion-03"></script><script src="flight.js?v=motion-03"></script><script src="partners.js?v=editorial-01"></script></html>

@@ -51,14 +51,13 @@ const studioLanguage=(()=>{
   })
   heading('#partner-heading','team')
   all('.partner').forEach((el,i)=>{
-    bind(el.querySelector('h3'),l=>l.people[i][0])
-    bind(el.querySelector('img'),l=>l.people[i][0],'alt')
-    bind(el.querySelector('h4'),l=>l.story)
-    bind(el.querySelector('.power h4'),l=>l.power)
-    bind(el.querySelector('p'),l=>l.people[i][1])
-    bind(el.querySelector('.power p'),l=>l.people[i][2])
+    bind(el.querySelector('h3 text'),l=>l.people[i].name)
+    bind(el.querySelector('img'),l=>l.people[i].name,'alt')
+    for(const key of ['role','slogan','story','expertise']){
+      bind(el.querySelector('.'+key),l=>l.people[i][key])
+    }
     bind(el.querySelector('.pill').firstChild,l=>l.choose+' ')
-    attribute(el.querySelector('.pill'),'aria-label',l=>l.people[i][3])
+    attribute(el.querySelector('.pill'),'aria-label',l=>l.people[i].action)
   })
   bind(one('#about > p'),l=>l.about)
   all('#about details').forEach((el,i)=>{

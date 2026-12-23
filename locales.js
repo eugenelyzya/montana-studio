@@ -46,14 +46,26 @@ const translations={
       ['Company websites','We connect your services to past projects and help visitors choose a specialist or request a quote.'],
       ['Online stores','We design catalogues, filters and product pages. We test every step from search to checkout.']
     ],
-    team:'Choose a partner',story:'Life story',power:'Superpower',choose:'Choose a partner',
+    team:'Choose a partner',choose:'Choose a partner',
     people:[
-      ['Evgeniy','Born in a village, he grew up to be an aristocrat. In 2021, someone predicted he’d live by the sea. Now he lives in Budva, Montenegro’s tourism capital, enjoying life and getting work done.',
-       'He builds business systems out of thin air. He’ll help you build both your website and your business.','Choose Evgeniy'],
-      ['Ilya','He moved from Russia to Armenia, got a taste of small-town life and decided to keep moving. He settled in Montenegro and started his own business club.',
-       'He finds clients and partners even as a black hole pulls him in. He’ll help you build your site and get it noticed.','Choose Ilya'],
-      ['Rodion','Moscow life was too dull for him. In Montenegro, he found peace and gave up his smartphone.',
-       'He thinks through every detail. He builds reliable websites and automates complex processes.','Choose Rodion']
+      {
+        name:'Evgeniy',role:'Business architect',action:'Choose Evgeniy',
+        slogan:'Turns thin air into a business.',
+        story:'From village boy to aristocrat. In 2021, someone told him he’d live by the sea. Now he’s in Budva. Turns out predictions do come true.',
+        expertise:'He’ll help you build your website and the business behind it.'
+      },
+      {
+        name:'Ilya',role:'Master networker',action:'Choose Ilya',
+        slogan:'He’ll find a client even in a black hole.',
+        story:'Russia. Armenia. Montenegro. While everyone else was finding themselves, Ilya found his people and started a business club.',
+        expertise:'He knows how to get your project noticed.'
+      },
+      {
+        name:'Rodion',role:'Systems engineer',action:'Choose Rodion',
+        slogan:'Automates everything. Even his own life.',
+        story:'He escaped the boredom of Moscow for Montenegro. Found peace. Gave up his smartphone. Now he automates other people’s lives.',
+        expertise:'He works through every detail so your systems can run without constant attention.'
+      }
     ],
     about:'We’re a web studio. We start by asking what visitors need to do on your site. Then we build a prototype, develop a visual style and use motion to draw attention to what matters.',
     faq:[
@@ -107,14 +119,26 @@ const translations={
       ['Sajtovi kompanija','Povezujemo usluge sa realizovanim projektima i pomažemo posjetiocima da izaberu stručnjaka ili zatraže ponudu.'],
       ['Onlajn prodavnice','Osmišljavamo katalog, filtere i stranice proizvoda. Provjeravamo svaki korak od pretrage do narudžbine.']
     ],
-    team:'Izaberite partnera',story:'Životna priča',power:'Supermoć',choose:'Izaberite partnera',
+    team:'Izaberite partnera',choose:'Izaberite partnera',
     people:[
-      ['Jevgenij','Rođen je na selu, a postao je aristokrata. Još 2021. su mu prorekli da će živjeti uz more. Danas živi u Budvi, turističkoj prijestonici Crne Gore. Uživa i radi.',
-       'Od ničega stvara poslovne sisteme. Pomoći će vam da izgradite i sajt i svoj biznis.','Izaberite Jevgenija'],
-      ['Ilja','Iz Rusije se preselio u Jermeniju, osjetio život u provinciji i odlučio da se tamo ne zadržava. Preselio se u Crnu Goru i osnovao svoj poslovni klub.',
-       'Pronalazi klijente i partnere čak i kad ga uvlači crna rupa. Pomoći će vam da napravite sajt i promovišete ga.','Izaberite Ilju'],
-      ['Rodion','Život u Moskvi bio mu je previše dosadan. U Crnoj Gori je pronašao mir i odrekao se pametnog telefona.',
-       'Misli na svaki detalj. Pravi pouzdane sajtove i automatizuje složene procese.','Izaberite Rodiona']
+      {
+        name:'Jevgenij',role:'Poslovni arhitekta',action:'Izaberite Jevgenija',
+        slogan:'Od ničega stvara biznis.',
+        story:'Od seoskog momka do aristokrate. Još 2021. su mu prorekli život uz more. Sad je u Budvi. Izgleda da se proročanstva ostvaruju.',
+        expertise:'Pomoći će vam da izgradite i sajt i biznis zbog kojeg taj sajt postoji.'
+      },
+      {
+        name:'Ilja',role:'Majstor povezivanja',action:'Izaberite Ilju',
+        slogan:'Naći će klijenta čak i u crnoj rupi.',
+        story:'Rusija. Jermenija. Crna Gora. Dok su drugi tražili sebe, Ilja je našao svoje ljude i pokrenuo poslovni klub.',
+        expertise:'Zna kako da se za vaš projekat čuje.'
+      },
+      {
+        name:'Rodion',role:'Sistemski inženjer',action:'Izaberite Rodiona',
+        slogan:'Automatizuje sve. Čak i svoj život.',
+        story:'Od moskovske dosade pobjegao je u Crnu Goru. Pronašao je mir. Odrekao se pametnog telefona. A drugima automatizuje život.',
+        expertise:'Misli na svaki detalj i pravi sisteme koji rade bez vašeg stalnog nadzora.'
+      }
     ],
     about:'Mi smo veb studio. Prvo utvrđujemo šta posjetilac treba da uradi na sajtu. Zatim pravimo prototip, osmišljavamo vizuelni stil i koristimo animaciju da istaknemo ono što je važno.',
     faq:[
@@ -168,14 +192,26 @@ const translations={
       ['Firmenwebsites','Wir verknüpfen Ihre Leistungen mit passenden Projekten. So finden Besucher die richtige Ansprechperson oder können ein Angebot anfordern.'],
       ['Onlineshops','Wir gestalten Katalog, Filter und Produktseiten. Vom ersten Suchbegriff bis zur Bestellung prüfen wir jeden Schritt.']
     ],
-    team:'Partner wählen',story:'Seine Geschichte',power:'Superkraft',choose:'Partner wählen',
+    team:'Partner wählen',choose:'Partner wählen',
     people:[
-      ['Jewgeni','Auf dem Dorf geboren, zum Aristokraten geworden. 2021 sagte ihm jemand ein Leben am Meer voraus. Heute lebt und arbeitet er in Budva, Montenegros Tourismusmetropole, und genießt das Leben.',
-       'Er zaubert Geschäftssysteme aus dem Nichts. Er hilft Ihnen, Ihre Website und Ihr Unternehmen aufzubauen.','Jewgeni wählen'],
-      ['Ilja','Er zog von Russland nach Armenien, lernte das Leben in der Provinz kennen und beschloss, weiterzuziehen. In Montenegro gründete er seinen eigenen Businessclub.',
-       'Selbst wenn ihn ein schwarzes Loch einsaugt, findet er Kunden und Partner. Er hilft Ihnen, Ihre Website aufzubauen und bekannt zu machen.','Ilja wählen'],
-      ['Rodion','Das Leben in Moskau war ihm zu langweilig. In Montenegro fand er seine Ruhe und verabschiedete sich von seinem Smartphone.',
-       'Er denkt an jedes Detail, entwickelt zuverlässige Websites und automatisiert komplexe Abläufe.','Rodion wählen']
+      {
+        name:'Jewgeni',role:'Business-Architekt',action:'Jewgeni wählen',
+        slogan:'Macht aus dem Nichts ein Geschäft.',
+        story:'Vom Dorfjungen zum Aristokraten. 2021 sagte man ihm ein Leben am Meer voraus. Heute lebt er in Budva. An Prophezeiungen ist wohl doch etwas dran.',
+        expertise:'Er hilft Ihnen, Ihre Website und das Unternehmen dahinter aufzubauen.'
+      },
+      {
+        name:'Ilja',role:'Netzwerker',action:'Ilja wählen',
+        slogan:'Findet sogar im schwarzen Loch Kunden.',
+        story:'Russland. Armenien. Montenegro. Während andere sich selbst suchten, fand Ilja seine Leute und gründete einen Businessclub.',
+        expertise:'Er weiß, wie Ihr Projekt ins Gespräch kommt.'
+      },
+      {
+        name:'Rodion',role:'Systemingenieur',action:'Rodion wählen',
+        slogan:'Automatisiert alles. Sogar sein eigenes Leben.',
+        story:'Aus Langeweile zog er von Moskau nach Montenegro. Er fand Ruhe. Er gab sein Smartphone auf. Heute automatisiert er den Alltag anderer.',
+        expertise:'Er denkt an jedes Detail und baut Systeme, die ohne Ihr ständiges Zutun laufen.'
+      }
     ],
     about:'Wir sind ein Webstudio. Zuerst klären wir, was Besucher auf Ihrer Website tun sollen. Dann erstellen wir einen Prototyp, entwickeln den visuellen Stil und setzen Animationen dort ein, wo sie den Blick auf das Wesentliche lenken.',
     faq:[
