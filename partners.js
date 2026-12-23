@@ -39,28 +39,6 @@
   const {sin,cos,PI}=Math, tau=PI*2
   const colors=['#65f8af','#cd85ff','#7aedff']
   const mix=(a,b,u)=>a+(b-a)*u
-  const states=[]
-  let raf=0,last=0
-  function start(){
-    if(!raf&&!document.hidden&&states.some(s=>s.visible&&s.portrait))raf=requestAnimationFrame(run)
-  }
-  function run(now){
-    raf=0
-    if(document.hidden)return
-    if(!reduced.matches&&now-last<39){start();return}
-    const dt=Math.min(.07,(now-last)*.001)
-    last=now
-    for(const s of states){
-      if(!s.visible||!s.portrait)continue
-      const boost=s.card.classList.contains('picking')?1.8:s.hover?1:0
-      s.active=reduced.matches?0:mix(s.active,boost,dt*6)
-      s.x=reduced.matches?0:mix(s.x,s.tx,dt*7)
-      s.y=reduced.matches?0:mix(s.y,s.ty,dt*7)
-      if(!reduced.matches)s.t+=dt*(.46+s.active*.77)
-      draw(s)
-    }
-    if(!reduced.matches)start()
-  }
   function orb(ctx,x,y,r,color){
     const g=ctx.createRadialGradient(x,y,0,x,y,r)
     g.addColorStop(0,'#fff')
@@ -169,38 +147,62 @@
       }
     }
   }
-  function draw(s){
-    const {ctx:c,t,x,y,active:p,index:i}=s
-    c.fillStyle='#0d0a18'
-    c.fillRect(0,0,400,400)
-    c.save()
-    c.translate(-x*13,-y*11)
-    const halo=c.createRadialGradient(200,174,5,200,174,266)
-    halo.addColorStop(0,colors[i]);halo.addColorStop(1,colors[i]+'00')
-    c.globalAlpha=.43+p*.07
-    c.fillStyle=halo;c.fillRect(-20,-20,440,440)
-    c.globalAlpha=1
-    for(let k=1;k<86;k++){
-      const xx=200+196*sin(k*5.77+t*.035),yy=(k*63.6+t*4)%400
-      c.fillStyle=colors[i];c.globalAlpha=.55+.4*sin(k+t)
-      c.fillRect(xx,yy,k%3===0?2:1,1.5)
+  // Rasterize the detailed artwork once. Only transform and opacity animate.
+  function compose(fig,img,i){
+    const layers=[]
+    const size=Math.min(680,Math.max(448,Math.ceil(fig.clientWidth*Math.min(devicePixelRatio,1.7))))
+    function layer(name){
+      const canvas=document.createElement('canvas')
+      canvas.className=name
+      canvas.setAttribute('aria-hidden','true')
+      // Bleed around the edges prevents a clipped corner as the orbits turn.
+      const bleed=name==='portrait'?0:.1
+      canvas.width=canvas.height=Math.ceil(size*(1+2*bleed))
+      if(bleed)canvas.style.cssText='inset:-10%;width:120%;height:120%'
+      const ctx=canvas.getContext('2d')
+      if(!ctx)return
+      ctx.translate(size*bleed,size*bleed)
+      ctx.scale(size/400,size/400)
+      layers.push(canvas)
+      return ctx
     }
-    c.globalAlpha=1
-    if(i===0)systems(c,t,p)
-    if(i===1)singularity(c,t,p)
-    if(i===2)mechanism(c,t,p,false)
-    c.restore()
-    const scale=[.918,.83,.93][i]+p*.021
-    const width=400*scale
-    const px=(400-width)/2+x*7,py=403-width+y*3
-    c.drawImage(s.portrait,px,py,width,width)
+    const t=i+1
+    const back=layer('aura'),c=layer('portrait'),front=layer('sparks')
+    if(!back||!c||!front)return
+    for(let k=1;k<86;k++){
+      back.fillStyle=colors[i]
+      back.globalAlpha=.55+.4*sin(k+t)
+      back.fillRect(200+196*sin(k*5.77+t*.035),(k*63.6+t*4)%400,k%3===0?2:1,1.5)
+    }
+    back.globalAlpha=1
+    if(i===0)systems(back,t,0)
+    if(i===1)singularity(back,t,0)
+    if(i===2)mechanism(back,t,0,false)
+    const part=document.createElement('canvas')
+    part.width=part.height=800
+    const pixels=part.getContext('2d')
+    pixels.scale(2,2)
+    pixels.save()
+    pixels.clip(paths[i],'evenodd')
+    pixels.drawImage(img,0,0,400,400)
+    pixels.restore()
+    pixels.globalCompositeOperation='source-atop'
+    pixels.lineWidth=2.6
+    pixels.strokeStyle=colors[i]+'9e'
+    pixels.beginPath()
+    pixels.rect(2,0,396,398)
+    pixels.clip()
+    pixels.stroke(paths[i])
+    const width=400*[.918,.83,.93][i]
+    const px=(400-width)/2,py=403-width
+    c.drawImage(part,px,py,width,width)
     // Continue the outside shoulder fabric to the frame under lateral motion.
     const right=px+width
     if(i===1&&px>0){
       c.save()
       c.translate(px,py+width*.79)
       c.transform(-1,.65,0,1,0,0)
-      c.drawImage(s.portrait,1,634,65,166,0,0,px+1,width*.21+px*.65)
+      c.drawImage(part,1,634,65,166,0,0,px+1,width*.21+px*.65)
       c.restore()
     }
     if(i!==1&&right<400){
@@ -208,85 +210,75 @@
       c.translate(right-.5,py)
       c.transform(1,.4,0,1,0,0)
       const row=i===0?498:700
-      c.drawImage(s.portrait,798,row,2,800-row,0,width*row/800,402-right,width*(1-row/800))
+      c.drawImage(part,798,row,2,800-row,0,width*row/800,402-right,width*(1-row/800))
       c.restore()
     }
-    c.save()
-    c.translate(-x*13,-y*11)
-    if(i===2)mechanism(c,t,p,true)
+    if(i===2)mechanism(front,t,0,true)
     if(i===0){
-      const a=[49+sin(t)*8,304+cos(t)*12],b=[339+cos(t)*9,340+sin(t)*11]
-      cube(c,...a,15,t*.68);cube(c,...b,11,-t)
-      line(c,a,[2,238],'#77ffbaaf',1)
-      line(c,b,[398,302],'#77ffbaaf',1)
+      cube(front,49,309,15,.68)
+      cube(front,344,347,11,-1)
+      line(front,[49,309],[-22,222],'#77ffbaaf',1)
+      line(front,[344,347],[420,295],'#77ffbaaf',1)
     }
-    for(let k=0;k<13;k++){
+    for(let k=0;k<16;k++){
       const angle=k*2.4+t*.21
-      orb(c,200+179*cos(angle),202+174*sin(angle),2+k%4+p,colors[i])
+      orb(front,200+179*cos(angle),202+174*sin(angle),2+k%4,colors[i])
     }
-    c.restore()
-    s.fig.classList.add('live')
+    fig.append(...layers)
+    fig.classList.add('live')
   }
-  const visible=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      const s=states.find(v=>v.fig===entry.target)
-      s.visible=entry.isIntersecting
+
+  const prepare=new IntersectionObserver(entries=>{
+    for(const {target:fig,isIntersecting} of entries){
+      if(!isIntersecting)continue
+      prepare.unobserve(fig)
+      const img=fig.querySelector('img')
+      img.loading='eager'
+      img.decode().then(()=>compose(fig,img,cards.indexOf(fig.parentElement)))
+        .catch(()=>{ /* Keep the original photo when decoding is unavailable. */ })
     }
-    start()
+  },{rootMargin:'420px 0px'})
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.classList.toggle('resting',!entry.isIntersecting)
   })
-  cards.forEach((card,index)=>{
+  cards.forEach(card=>{
     const fig=card.querySelector('figure')
-    const img=fig.querySelector('img')
-    const canvas=document.createElement('canvas')
-    canvas.setAttribute('aria-hidden','true')
-    const ctx=canvas.getContext('2d',{alpha:false})
-    if(!ctx)return
-    canvas.width=canvas.height=innerWidth<620?560:672
-    ctx.scale(canvas.width/400,canvas.width/400)
-    const s={card,fig,ctx,index,x:0,y:0,tx:0,ty:0,t:index+1,active:0,hover:false,visible:false}
-    states.push(s)
-    function prepare(){
-      if(s.portrait||!img.naturalWidth)return
-      const part=document.createElement('canvas')
-      part.width=part.height=800
-      const pixels=part.getContext('2d')
-      pixels.scale(2,2)
-      pixels.save()
-      pixels.clip(paths[index],'evenodd')
-      pixels.drawImage(img,0,0,400,400)
-      pixels.restore()
-      pixels.globalCompositeOperation='source-atop'
-      pixels.lineWidth=2.6
-      pixels.strokeStyle=colors[index]+'9e'
-      pixels.beginPath()
-      pixels.rect(2,0,396,398)
-      pixels.clip()
-      pixels.stroke(paths[index])
-      s.portrait=part
-      fig.append(canvas)
-      start()
-    }
-    img.addEventListener('load',prepare,{once:true})
-    if(img.complete)prepare()
-    visible.observe(fig)
+    prepare.observe(fig)
+    visibility.observe(fig)
+    let frame=0,x=0,y=0,bounds
     card.addEventListener('pointermove',e=>{
       if(e.pointerType!=='mouse'||reduced.matches)return
-      const box=card.getBoundingClientRect()
-      s.tx=(e.clientX-box.left)/box.width-.5
-      s.ty=(e.clientY-box.top)/box.height-.5
-      s.hover=true
-      card.classList.add('tracking')
-      card.style.setProperty('--rx',-s.ty*9+'deg')
-      card.style.setProperty('--ry',s.tx*11+'deg')
-      card.style.setProperty('--glint',50-90*s.tx+'%')
+      x=e.pageX
+      y=e.pageY
+      if(frame)return
+      frame=requestAnimationFrame(()=>{
+        frame=0
+        if(!bounds){
+          const box=card.getBoundingClientRect()
+          bounds={x:box.left+scrollX,y:box.top+scrollY,w:box.width,h:box.height}
+        }
+        const dx=(x-bounds.x)/bounds.w-.5,dy=(y-bounds.y)/bounds.h-.5
+        card.classList.add('tracking')
+        fig.style.setProperty('--rx',(-dy*7).toFixed(2)+'deg')
+        fig.style.setProperty('--ry',(dx*9).toFixed(2)+'deg')
+        card.style.setProperty('--glint',(-dx*36).toFixed(1)+'%')
+        const portrait=fig.querySelector('.portrait')
+        if(portrait)portrait.style.transform='translate3d('+dx*9+'px,'+dy*5+'px,0) scale(1.035)'
+      })
     },{passive:true})
-    card.addEventListener('pointerleave',()=>{
-      s.hover=false;s.tx=s.ty=0
+    function reset(){
+      cancelAnimationFrame(frame)
+      frame=0
       card.classList.remove('tracking')
-      card.style.removeProperty('--rx')
-      card.style.removeProperty('--ry')
-    })
+      bounds=null
+      card.style.removeProperty('--glint')
+      fig.style.removeProperty('--rx')
+      fig.style.removeProperty('--ry')
+      fig.querySelector('.portrait')?.style.removeProperty('transform')
+    }
+    card.addEventListener('pointerleave',reset)
+    card.addEventListener('pointercancel',reset)
+    window.addEventListener('resize',reset)
+    reduced.addEventListener('change',reset)
   })
-  document.addEventListener('visibilitychange',start)
-  reduced.addEventListener('change',start)
 })()

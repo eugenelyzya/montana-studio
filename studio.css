@@ -247,9 +247,9 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 }
 /* Still frames use the same camera and material on WebGL-free browsers. */
 .grid:not(.rendered) div::after{content:"";position:absolute;top:0;left:68.5%;transform:translateX(-50%);width:min(59%,clamp(171px,14.25vw,285px));aspect-ratio:1;background:var(--still) center/contain no-repeat;pointer-events:none}
-.grid div:nth-child(1){--still:url(metal-0.webp)}
-.grid div:nth-child(2){--still:url(metal-1.webp)}
-.grid div:nth-child(3){--still:url(metal-2.webp)}
+.grid div:nth-child(1){--still:url(metal-0.webp?v=2)}
+.grid div:nth-child(2){--still:url(metal-1.webp?v=2)}
+.grid div:nth-child(3){--still:url(metal-2.webp?v=2)}
 @media(max-width:960px){
  .grid:not(.rendered) div::after{top:5px;width:120px;left:auto;right:10px;transform:none}
 }
@@ -306,8 +306,7 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 .partner.chosen .pill{background:var(--accent)}
 #brief:focus{outline:none}
 @media(hover:hover){
-  .partner:hover{border-color:#9368d6;transform:translateY(-5px);box-shadow:0 12px 36px #100d154d}
-  .partner:hover img{transform:scale(1.045)}
+  .partner:hover{border-color:#9368d6}
   .partner:hover h3:after{transform:rotate(90deg)}
 }
 @media(max-width:900px){
@@ -333,27 +332,39 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 .partner:nth-child(2){--aura:#cc94ff;--rgb:178 101 255}
 .partner:nth-child(3){--aura:#87eaff;--rgb:102 221 255}
 .partner{
-  position:relative;isolation:isolate;
+  position:relative;isolation:isolate;overflow:clip;
   background:radial-gradient(ellipse at 85% 0%,rgb(var(--rgb)/.15),transparent 42%),linear-gradient(140deg,#26232f,#17141f);
-  transition:transform .42s ease-out,opacity .38s,border-color .4s,box-shadow .4s;
-  transform:perspective(1450px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))
+  transition:transform .42s ease-out,opacity .38s,border-color .4s,box-shadow .4s
 }
 .partner h3:after,.partner .power h4{color:var(--aura)}
-.partner figure{position:relative;isolation:isolate;transition:transform .4s}
+.partner figure{position:relative;isolation:isolate;transition:transform .32s ease-out}
 .partner canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.partner figure.live img{opacity:0}
+.partner figure.live{background:radial-gradient(circle at 50% 43%,rgb(var(--rgb)/.43),transparent 87%),#0d0a18}
+.partner figure.live img{visibility:hidden}
+.partner .portrait{transition:transform .36s ease-out}
+.partner .aura{animation:drift-network 7s ease-in-out infinite alternate}
+.partner .sparks{animation:spark-float 4s ease-in-out infinite alternate}
+.partner:nth-child(2) .aura{transform-origin:49% 31%;animation:disk-tilt 6s ease-in-out infinite alternate}
+.partner:nth-child(2) .sparks{animation:orbit-dust 24s linear infinite}
+.partner:nth-child(3) :is(.aura,.sparks){animation:orbit-swing 7s ease-in-out infinite alternate}
+.partner figure.resting canvas{animation-play-state:paused!important}
+@keyframes drift-network{from{transform:translate3d(-1%,1%,0) rotate(-3deg)}to{transform:translate3d(1%,-1%,0) rotate(4deg) scale(1.04)}}
+@keyframes spark-float{from{transform:translate3d(-1%,-2%,0);opacity:.75}to{transform:translate3d(1%,2%,0);opacity:1}}
+@keyframes disk-tilt{from{transform:scale(1.01) rotate(-4deg)}to{transform:scale(1.075) rotate(6deg)}}
+@keyframes orbit-dust{to{transform:rotate(1turn)}}
+@keyframes orbit-swing{from{transform:rotate(-12deg) scaleY(.96)}to{transform:rotate(12deg) scaleY(1.04)}}
 .partner:before,.partner:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s}
-.partner:before{z-index:1;overflow:hidden;background:linear-gradient(114deg,transparent 28%,#9affdb16 39%,#ffffff1a 45%,#be8bff1a 51%,transparent 63%);background-size:220% 100%;background-position:var(--glint,50%) center}
+.partner:before{z-index:1;inset:0 -32%;background:linear-gradient(108deg,transparent 32%,#9affdb16 42%,#ffffff1a 48%,#be8bff1a 54%,transparent 65%);transform:translate3d(var(--glint,0%),0,0);transition:opacity .3s,transform .25s ease-out}
 .partner:after{z-index:2;inset:-1px;padding:2px;background:linear-gradient(135deg,var(--aura),transparent 34%,#ba85ff 75%,var(--aura));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .partner:is(.chosen,:focus-within,.tracking){border-color:var(--aura);box-shadow:0 15px 40px #08041466,0 0 25px rgb(var(--rgb)/.15)}
 .partner:is(.chosen,:focus-within,.tracking):after,.partner.tracking:before{opacity:1}
 .partner:is(.chosen,.tracking) .pill{background:var(--aura)}
-.partner.tracking figure{transform:scale(1.022)}
+.partner.tracking figure{transform:perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.022)}
 .partner.picking{z-index:2;transform:perspective(1450px) translateZ(64px);box-shadow:0 0 48px rgb(var(--rgb)/.32)}
 .partners.picking .partner:not(.picking){opacity:.46;transform:perspective(1450px) translateZ(-55px)}
 .partner.picking:before{animation:foil-pass .88s ease-out both}
 .partner.picking:after{animation:edge-light .94s ease-in-out}
-@keyframes foil-pass{0%{background-position:100% 50%;opacity:0}40%{opacity:1}100%{background-position:0% 50%;opacity:0}}
+@keyframes foil-pass{0%{transform:translateX(-85%);opacity:0}40%{opacity:1}100%{transform:translateX(85%);opacity:0}}
 @keyframes edge-light{0%,100%{opacity:.55}60%{opacity:1;background:linear-gradient(130deg,var(--aura),white,var(--aura))}}
 #selected-partner:not([hidden]){display:flex;align-items:center;gap:15px;max-width:760px;margin-bottom:18px;padding:10px 16px 10px 10px;background:#140e20aa;border:1px solid var(--line);border-radius:20px}
 #selected-partner img{border-radius:50%;border:1px solid var(--partner-color);box-shadow:0 0 14px var(--partner-color)}
