@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montana Studio — дизайн и разработка сайтов</title>
-<link rel="stylesheet" href="studio.css?v=partners-01">
+<link rel="stylesheet" href="studio.css?v=heroes-01">
 <header id="top"><a class="logo" href="#top">Montana Studio</a><nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav><a class="pill" href="#brief">Обсудить проект　↗</a></header>
 <main>
 <div class="stage"><div class="tunnel" aria-hidden="true"></div>
@@ -78,7 +78,9 @@
 <details><summary>Как проходит запуск?</summary><p>Согласуем структуру и дизайн, собираем страницы и наполняем их контентом. Перед запуском проверяем мобильную версию, формы и ссылки.</p></details></section>
 <section id="brief" tabindex="-1"><h2>Начнём проект<em>?</em></h2>
 <div class="flight" aria-hidden="true"><canvas></canvas></div>
-<div class="brief-form"><label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
+<div class="brief-form">
+<div id="selected-partner" hidden><img alt="" width="52" height="52"><div><small>Ваш партнёр по проекту</small><strong></strong></div><a href="#partners">Сменить</a></div>
+<label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
 <div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
 <output id="status" aria-live="polite"></output></div></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="#top">Наверх ↑</a></footer>
 <script>
@@ -104,7 +106,8 @@ partnerCards.forEach((card,index)=>{
     field.dispatchEvent(new Event('input',{bubbles:true}))
     field.scrollTop=0
     partnerCards.forEach(item=>item.classList.toggle('chosen',item===card))
-    document.querySelector('#brief').focus({preventScroll:true})
+    const selection=new CustomEvent('partner:select',{bubbles:true,cancelable:true,detail:index})
+    if(!card.dispatchEvent(selection))event.preventDefault()
   })
 })
 field.oninput=()=>{
@@ -145,4 +148,4 @@ document.querySelector('#copy').onclick=async()=>{
     statusLine.textContent='Скопируйте выделенный текст вручную.'
   }
 }
-</script><script src="motion.js?v=depth-01"></script><script src="chrome-art.js?v=depth-01"></script><script src="flight.js?v=flight-01"></script></html>
+</script><script src="motion.js?v=depth-01"></script><script src="chrome-art.js?v=depth-01"></script><script src="flight.js?v=heroes-01"></script><script src="partners.js?v=heroes-01"></script></html>

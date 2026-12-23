@@ -21,6 +21,18 @@
     ['#0b1528','#0b684f','#97ffdb','#55d9ae','#112836','#2f1555','#7549ba','#ebefff'],
     ['#0f132a','#23614f','#79efbb','#e3fff5','#9e95fa','#472285','#a061f4','#e3caff']
   ]
+  // Keep the specular highlights silver, shift the reflected studio lights.
+  const finishes=[
+    ['#052b26','#108366','#d0fff3','#43efa9','#093e39','#1fab80','#ebfff8','#68fdd0'],
+    ['#1c0b3b','#7533ba','#ebcdff','#9b45ef','#390c75','#bb75ff','#fff4ff','#8a4cff'],
+    ['#071a36','#2679b4','#d2ffff','#73e3ff','#163351','#7f91cd','#f1ffff','#59cdf8']
+  ]
+  let finish
+  brief.addEventListener('partner:finish',e=>{
+    finish=finishes[e.detail]
+    pulse=t
+    start()
+  })
   const drops=Array.from({length:43},(_,i)=>{
     const target=lerp(lerp(folds[i%4],folds[i%4+1],(i*.618)%1),nose,(i*.377)%1)
     return {angle:i*2.39996,r:.86+(i%6)*.09,delay:(i%7)*.044,target}
@@ -79,7 +91,7 @@
       const beam=ctx.createLinearGradient(a,0,b,0)
       beam.addColorStop(0,'#9f4bff00')
       beam.addColorStop(.35,'#b67cff')
-      beam.addColorStop(.75,'#68ffc4')
+      beam.addColorStop(.75,finish?.[3]||'#68ffc4')
       beam.addColorStop(1,'#ffffff')
       ctx.beginPath()
       ctx.moveTo(a,.28-a*.45+i*.12)
@@ -113,7 +125,7 @@
     }
     // Ambient light and soft contact reflection.
     const ground=ctx.createRadialGradient(0,0,0,0,0,1)
-    ground.addColorStop(0,'#80ffce66')
+    ground.addColorStop(0,finish?finish[3]+'66':'#80ffce66')
     ground.addColorStop(.38,'#8359e754')
     ground.addColorStop(1,'#4f28dc00')
     ctx.save()
@@ -134,11 +146,12 @@
         const a=lerp([0,0,0],edge[i],amount),b=lerp([0,0,0],edge[i+1],amount)
         const offset=.14*sin(t*.85+i*.9)+x*.34+y*.19
         const gradient=ctx.createLinearGradient(a[0]-.12+offset,a[1]-.16,b[0]+.35+offset,b[1]+.1)
-        metals[i].forEach((c,k)=>gradient.addColorStop([0,.17,.32,.39,.54,.79,.88,1][k],c))
+        const palette=finish||metals[i]
+        palette.forEach((c,k)=>gradient.addColorStop([0,.17,.32,.39,.54,.79,.88,1][k],finish&&i%2?palette[7-k]:c))
         path([a,start,b])
         ctx.fillStyle=gradient
         ctx.fill()
-        ctx.strokeStyle=i%2?'#bcffed':'#e7d7ff'
+        ctx.strokeStyle=finish?.[2]||(i%2?'#bcffed':'#e7d7ff')
         ctx.lineWidth=.0095
         ctx.stroke()
         ctx.save()
