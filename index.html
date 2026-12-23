@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montana Studio — дизайн и разработка сайтов</title>
-<link rel="stylesheet" href="studio.css?v=flight-01">
+<link rel="stylesheet" href="studio.css?v=partners-01">
 <header id="top"><a class="logo" href="#top">Montana Studio</a><nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav><a class="pill" href="#brief">Обсудить проект　↗</a></header>
 <main>
 <div class="stage"><div class="tunnel" aria-hidden="true"></div>
@@ -47,10 +47,36 @@
 </div>
 </section>
 <section id="services"><h2>Услуги<em>.</em></h2><div class="grid"><div><b>01</b><h3>Лендинги</h3><p>Показываем продукт на одной странице. Подбираем примеры, отвечаем на вопросы и ведём к заявке.</p></div><div><b>02</b><h3>Сайты компаний</h3><p>Связываем услуги с проектами и помогаем посетителю выбрать специалиста или запросить расчёт.</p></div><div><b>03</b><h3>Интернет-магазины</h3><p>Проектируем каталог, фильтры и карточки товаров. Проверяем весь путь от поиска до заказа.</p></div></div></section>
+<section id="partners" aria-labelledby="partner-heading">
+  <h2 id="partner-heading">Выбрать партнера<em>.</em></h2>
+  <div class="partners">
+    <article class="partner">
+      <h3>Евгений</h3>
+      <figure><img src="evgeniy.webp" width="960" height="960" alt="Евгений" loading="lazy" decoding="async"></figure>
+      <div><h4>Лайфстори</h4><p>Родился в селе, а стал аристократом. В 2021 году ему предсказали жизнь у моря. Теперь живёт в Будве, туристической столице Черногории. Кайфует и работает.</p></div>
+      <div class="power"><h4>Суперсила</h4><p>Превращает воздух в бизнес-системы. Поможет выстроить и сайт, и сам бизнес.</p></div>
+      <a class="pill" href="#brief" aria-label="Выбрать партнера Евгения">Выбрать партнера <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="partner">
+      <h3>Илья</h3>
+      <figure><img src="ilya.webp" width="960" height="960" alt="Илья" loading="lazy" decoding="async"></figure>
+      <div><h4>Лайфстори</h4><p>Уехал из России в Армению, прочувствовал дух провинции и решил не задерживаться. Перебрался в Черногорию и открыл свой бизнес-клуб.</p></div>
+      <div class="power"><h4>Суперсила</h4><p>Находит клиентов и партнёров, даже когда его затягивает чёрная дыра. Поможет сделать сайт и раскрутить его.</p></div>
+      <a class="pill" href="#brief" aria-label="Выбрать партнера Илью">Выбрать партнера <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="partner">
+      <h3>Родион</h3>
+      <figure><img src="rodion.webp" width="960" height="960" alt="Родион" loading="lazy" decoding="async"></figure>
+      <div><h4>Лайфстори</h4><p>Московская жизнь показалась ему слишком скучной. Теперь он в Черногории, где обрёл покой и отказался от смартфона.</p></div>
+      <div class="power"><h4>Суперсила</h4><p>Продумывает каждую деталь. Создаёт сайты и автоматизирует сложные процессы так, чтобы всё работало стабильно.</p></div>
+      <a class="pill" href="#brief" aria-label="Выбрать партнера Родиона">Выбрать партнера <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
 <section id="about"><h2>Montana Studio<em>.</em></h2><p>Мы — веб-студия. Начинаем с того, что должен сделать человек на сайте. Затем собираем прототип, продумываем визуальный стиль и добавляем анимацию там, где она помогает заметить главное.</p>
 <details><summary>Что нужно для старта?</summary><p>Расскажите о компании, аудитории и цели сайта. Если есть фирменный стиль, фотографии или примеры сайтов, добавьте ссылки в заявку.</p></details>
 <details><summary>Как проходит запуск?</summary><p>Согласуем структуру и дизайн, собираем страницы и наполняем их контентом. Перед запуском проверяем мобильную версию, формы и ссылки.</p></details></section>
-<section id="brief"><h2>Начнём проект<em>?</em></h2>
+<section id="brief" tabindex="-1"><h2>Начнём проект<em>?</em></h2>
 <div class="flight" aria-hidden="true"><canvas></canvas></div>
 <div class="brief-form"><label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
 <div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
@@ -61,7 +87,26 @@ const statusLine=document.querySelector('#status')
 const delivery=document.querySelector('#delivery')
 const email=document.querySelector('#email')
 const subject='Заявка на проект — Montana Studio'
-field.value=['Тип сайта — ','О компании — ','Цель сайта — ','Ссылки и примеры — '].join('\n')
+const briefTemplate=['Тип сайта — ','О компании — ','Цель сайта — ','Ссылки и примеры — '].join('\n')
+field.value=briefTemplate
+const partnerCards=[...document.querySelectorAll('.partner')]
+const greetings=partnerCards.map(card=>'Привет, '+card.querySelector('h3').textContent+', что думаешь об этом?')
+partnerCards.forEach((card,index)=>{
+  card.querySelector('a').addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    const lines=field.value.split('\n')
+    if(greetings.includes(lines[0])){
+      lines.shift()
+      if(lines[0]==='')lines.shift()
+    }
+    const body=lines.join('\n')
+    field.value=greetings[index]+'\n\n'+(body.trim()?body:briefTemplate)
+    field.dispatchEvent(new Event('input',{bubbles:true}))
+    field.scrollTop=0
+    partnerCards.forEach(item=>item.classList.toggle('chosen',item===card))
+    document.querySelector('#brief').focus({preventScroll:true})
+  })
+})
 field.oninput=()=>{
   statusLine.textContent=''
   delivery.hidden=true

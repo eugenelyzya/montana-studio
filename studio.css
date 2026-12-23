@@ -281,3 +281,49 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
  .brief-form{grid-area:3/1;padding:0}
  #brief textarea{font-size:16px;margin:14px 0}
 }
+
+/* Shared rows align portraits, stories and actions across the three profiles. */
+#partners{padding-top:0}
+#partners h2{font-size:min(6.25vw,122px)}
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}
+.partner{
+  display:grid;grid-row:span 5;grid-template-rows:subgrid;min-width:0;
+  padding:clamp(18px,1.9vw,36px);border:1px solid var(--line);border-radius:22px 38px 24px 42px;
+  background:radial-gradient(ellipse at 100% 0%,#7846c64a,transparent 42%),linear-gradient(140deg,#292432,#191520);
+  transition:border-color .35s,box-shadow .35s,transform .35s
+}
+.partner h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.partner h3:after{content:'✳';color:var(--accent);font:normal 1.05em Onest;transition:transform .6s}
+.partner figure{margin:0;overflow:hidden;border-radius:16px 28px 16px 28px;aspect-ratio:1;width:100%;background:#14101b}
+.partner img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+.partner h4{font:600 11px/1.4 Onest,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#c6a0ff;margin:0 0 8px}
+.partner .power{border-top:1px solid var(--line);padding-top:18px}
+.partner .power h4{color:#76eaa9}
+.partner p{font-size:clamp(16px,1.13vw,20px);margin:0;line-height:1.46}
+.partner .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:end}
+.partner .pill span{font-size:1.32em;line-height:1}
+.partner:is(.chosen,:focus-within){border-color:var(--accent)}
+.partner.chosen .pill{background:var(--accent)}
+#brief:focus{outline:none}
+@media(hover:hover){
+  .partner:hover{border-color:#9368d6;transform:translateY(-5px);box-shadow:0 12px 36px #100d154d}
+  .partner:hover img{transform:scale(1.045)}
+  .partner:hover h3:after{transform:rotate(90deg)}
+}
+@media(max-width:900px){
+  .partners{grid-template-columns:1fr}
+  .partner{grid-row:auto;grid-template-rows:auto;gap:17px;padding:22px}
+  .partner h3{font-size:26px}
+  #partners h2{font-size:6.6vw}
+}
+@media(min-width:620px) and (max-width:900px){
+  .partner{grid-template-columns:38% 1fr;column-gap:24px;align-items:start}
+  .partner h3{grid-column:1/-1}
+  .partner figure{grid-column:1;grid-row:2/4}
+  .partner .pill{grid-column:1/-1}
+}
+@media(max-width:619px){
+  #partners h2{font-size:clamp(29px,9.1vw,48px);line-height:1.12}
+  .partner .pill{font-size:14px;padding:14px 20px}
+  #request{min-height:186px}
+}
