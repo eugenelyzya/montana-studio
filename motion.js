@@ -11,9 +11,9 @@ function drawContours(){
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const gradient = ctx.createLinearGradient(0,0,1440,540)
-  gradient.addColorStop(0,'#ff9970')
-  gradient.addColorStop(.33,'#ff6caa')
-  gradient.addColorStop(.62,'#ff8b42')
+  gradient.addColorStop(0,'#64e9a2')
+  gradient.addColorStop(.33,'#c578ff')
+  gradient.addColorStop(.62,'#50dc89')
   gradient.addColorStop(1,'#ac71ff')
   ctx.strokeStyle = gradient
   const {sin,cos,PI} = Math
@@ -60,7 +60,7 @@ function buildTitle(){
     ctx.font = font
     const x = pad+metrics[i].actualBoundingBoxLeft
     const y = (canvas.height-height)/2+metrics[i].actualBoundingBoxAscent
-    for(const [color,dx,dy] of [['#ff5c30',5,5],['#db63ef',-5,-3],['#f8eedc',0,0]]){
+    for(const [color,dx,dy] of [['#28bb72',5,5],['#ae60ff',-5,-3],['#f2effb',0,0]]){
       ctx.fillStyle = color
       ctx.fillText(ch,x+dx,y+dy)
     }
