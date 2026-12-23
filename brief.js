@@ -7,51 +7,82 @@
   const contact=document.querySelector('#contact')
   const send=document.querySelector('#send')
   const partnerCards=[...document.querySelectorAll('.partner')]
-  const template=()=>studioLanguage.form.fields.map(label=>label+' — ').join('\n')
+  const kinds=[...document.querySelectorAll('.kinds input')]
+  // Services come first, the last option is "not sure yet".
+  const service=()=>kinds.slice(0,-1).find(input=>input.checked)
+  function compose(){
+    const kind=service()
+    const type=kind&&studioLanguage.form.type+' — '+kind.nextElementSibling.textContent
+    return [type,field.value.trim()].filter(Boolean).join('\n\n')
+  }
   const greeting=index=>studioLanguage.form.greeting(partnerCards[index].querySelector('h3').textContent)
   let selected,opening='',message=''
   function status(key=''){
     message=key
     statusLine.textContent=key?studioLanguage.form[key]:''
+    statusLine.classList.toggle('error',key==='empty'||key==='fallback')
   }
   function prepareEmail(){
-    email.href='mailto:'+recipient+'?subject='+encodeURIComponent(studioLanguage.form.subject)+'&body='+encodeURIComponent(field.value.trim()+'\n\n'+contact.value.trim())
+    email.href='mailto:'+recipient+'?subject='+encodeURIComponent(studioLanguage.form.subject)+'&body='+encodeURIComponent(compose()+'\n\n'+contact.value.trim())
   }
-  field.value=template()
-  document.addEventListener('studio:language',event=>{
-    const previous=translations[event.detail.previous].form
-    const current=studioLanguage.form
-    const lines=field.value.split('\n')
+  document.addEventListener('studio:language',()=>{
     if(selected!==undefined){
       document.querySelector('#selected-partner strong').textContent=partnerCards[selected].querySelector('h3').textContent
-      if(lines[0]===opening)lines[0]=greeting(selected)
-      opening=greeting(selected)
+      // Only translate the supplied greeting. Keep the visitor's own words.
+      const next=greeting(selected)
+      if(field.value.startsWith(opening))field.value=next+field.value.slice(opening.length)
+      opening=next
     }
-    // Only translate the supplied prompts. Keep answers and free-form lines verbatim.
-    field.value=lines.map(line=>{
-      const index=previous.fields.findIndex(label=>line.startsWith(label+' —'))
-      return index<0?line:current.fields[index]+line.slice(previous.fields[index].length)
-    }).join('\n')
     if(!delivery.hidden)prepareEmail()
     status(message)
   })
+  function removeGreeting(){
+    if(opening&&field.value.startsWith(opening))field.value=field.value.slice(opening.length).trimStart()
+    opening=''
+  }
+  function markChosen(card){
+    partnerCards.forEach(item=>{
+      const link=item.querySelector('.pill')
+      item.classList.toggle('chosen',item===card)
+      link.lastElementChild.textContent=item===card?'✓':'↓'
+      if(item===card)link.setAttribute('aria-current','true')
+      else link.removeAttribute('aria-current')
+    })
+  }
   partnerCards.forEach((card,index)=>{
-    card.querySelector('a').addEventListener('click',event=>{
+    const link=card.querySelector('.pill')
+    // The portrait reacts to the pointer, so it has to act like the link below it.
+    card.querySelector('.cover').addEventListener('click',()=>link.click())
+    link.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
-      const lines=field.value.split('\n')
-      if(opening&&lines[0]===opening){
-        lines.shift()
-        if(lines[0]==='')lines.shift()
-      }
+      removeGreeting()
       selected=index
       opening=greeting(index)
-      const body=lines.join('\n')
-      field.value=opening+'\n\n'+(body.trim()?body:template())
+      field.value=opening+'\n\n'+field.value
       field.dispatchEvent(new Event('input',{bubbles:true}))
       field.scrollTop=0
-      partnerCards.forEach(item=>item.classList.toggle('chosen',item===card))
+      markChosen(card)
       const selection=new CustomEvent('partner:select',{bubbles:true,cancelable:true,detail:index})
       if(!card.dispatchEvent(selection))event.preventDefault()
+    })
+  })
+  document.querySelector('#unselect').onclick=()=>{
+    const brief=document.querySelector('#brief')
+    removeGreeting()
+    selected=undefined
+    markChosen()
+    document.querySelector('#selected-partner').hidden=true
+    delete brief.dataset.partner
+    brief.style.removeProperty('--partner-color')
+    brief.dispatchEvent(new CustomEvent('partner:finish'))
+    field.dispatchEvent(new Event('input',{bubbles:true}))
+    field.focus({preventScroll:true})
+  }
+  // A service card carries its choice into the form.
+  document.querySelectorAll('#services .pill').forEach((link,index)=>{
+    link.addEventListener('click',()=>{
+      kinds[index].checked=true
+      field.oninput()
     })
   })
   field.oninput=contact.oninput=()=>{
@@ -59,12 +90,13 @@
     if(!field.readOnly)send.disabled=false
     delivery.hidden=true
   }
+  kinds.forEach(input=>{input.onchange=field.oninput})
   send.onclick=async()=>{
-    const text=field.value.trim()
+    const text=compose()
     status()
     delivery.hidden=true
-    const prompts=studioLanguage.form.fields.map(label=>label+' —')
-    if(!text.split('\n').some(line=>line.trim()&&line.trim()!==opening&&!prompts.includes(line.trim()))){
+    const own=field.value.trim()
+    if(!service()&&(!own||own===opening)){
       status('empty')
       field.focus()
       return
@@ -99,7 +131,7 @@
   }
   document.querySelector('#copy').onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(field.value)
+      await navigator.clipboard.writeText(compose())
       status('copied')
     }catch{
       field.select()

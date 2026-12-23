@@ -158,6 +158,17 @@ const observer = new IntersectionObserver(entries=>{
 },{rootMargin:'64px 0px'})
 document.querySelectorAll('.stage,.strip,section').forEach(el=>observer.observe(el))
 
+// Mark the section crossing the middle of the screen in the sticky header.
+const links=[...document.querySelectorAll('header nav a')]
+const place=new IntersectionObserver(entries=>{
+  for(const {isIntersecting,target} of entries){
+    const link=links.find(item=>item.hash==='#'+target.id)
+    if(isIntersecting)link?.setAttribute('aria-current','location')
+    else link?.removeAttribute('aria-current')
+  }
+},{rootMargin:'-45% 0px -54.9%'})
+document.querySelectorAll('section').forEach(el=>place.observe(el))
+
 // The portrait is the visual anchor. Only surrounding layers move.
 const still=studioMotion
 const stage=document.querySelector('.stage')
@@ -176,6 +187,23 @@ const tones=['64 164 255','245 155 56','160 98 255','84 137 255','244 74 91']
 let current=0
 portfolio.prepend(screens)
 screens.append(...panels)
+// Name every project, so the carousel shows what is in it and where you are.
+const tabs=document.createElement('div')
+tabs.className='case-tabs'
+tabs.append(...projects.map((project,i)=>{
+  const tab=document.createElement('button')
+  tab.type='button'
+  tab.textContent=project.querySelector('h3').textContent
+  tab.addEventListener('click',()=>showProject(i-current))
+  return tab
+}))
+portfolio.prepend(tabs)
+// A side screen brings its project forward. Only the centre one opens the site.
+panels.forEach((panel,i)=>panel.addEventListener('click',event=>{
+  if(i===current)return
+  event.preventDefault()
+  showProject(i-current)
+}))
 // Some renderers accept perspective() but flatten the result to an affine
 // transform. A projected rectangle must have sides of different heights.
 function projectsDepth(){
@@ -289,19 +317,21 @@ function positionScreens(){
     const slot=(i-current+projects.length+half)%projects.length-half
     panel.dataset.slot=slot
     if(flatRenderer)projectPanel(panel)
-    panel.inert=slot!==0
+    panel.tabIndex=slot===0?0:-1
     panel.setAttribute('aria-hidden',String(slot!==0))
-
+    tabs.children[i].setAttribute('aria-pressed',String(slot===0))
   })
 }
 positionScreens()
 function showProject(step){
+  if(!step)return
   const previous=projects[current]
-  previous.querySelector('details').open=false
+  const open=previous.querySelector('details').open
   previous.hidden=true
   current=(current+step+projects.length)%projects.length
   const next=projects[current]
   next.hidden=false
+  next.querySelector('details').open=open
   positionScreens()
   count.firstElementChild.textContent=number(current+1)+' / '+number(projects.length)
   count.lastElementChild.textContent=' '+next.querySelector('h3').textContent

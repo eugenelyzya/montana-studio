@@ -4,7 +4,7 @@ const translations={
     language:'Выбрать язык',
     form:{
       subject:'Заявка на проект — Montana Studio',
-      fields:['Тип сайта','О компании','Цель сайта','Ссылки и примеры'],
+      type:'Тип сайта',
       greeting:name=>'Привет, '+name+', что думаешь об этом?',
       empty:'Расскажите немного о проекте перед отправкой.',
       sending:'Отправляем…',shared:'Заявка принята. Ответим на ваш email.',
@@ -16,9 +16,9 @@ const translations={
   en:{
     language:'Choose language',
     title:'Montana Studio — Web design and development',
-    nav:['Studio','Services','Work'],discuss:'Discuss a project　↗',
+    nav:['Work','Services','Team','How we work'],discuss:'Discuss a project　↓',
     explorer:'A singer in a purple jacket holding a microphone and a man in an ivory suit stand back to back',
-    hello:'Hi!',speech:'How are you? I think a website should make you feel something, not just tell you about services. What do you think?',
+    hello:'Hi!',speech:'A website should make you feel something, not just list services. That’s the kind we build.',
     tagline:['Web studio','Web design and development','for businesses'],
     strip:['Web design','Development','Animation','Online stores','UX/UI','Landing pages'],
     work:'Our work',carousel:'Carousel',previous:'Previous project',next:'Next project',
@@ -41,12 +41,14 @@ const translations={
        'Readers can browse topics and subtopics, find a specific story and compare coverage across publications.']
     ],
     services:'Services',
+    servicesLead:'Pick what you need and we’ll add it to your enquiry.',
     offers:[
-      ['Landing pages','We present your product on one page, show examples, answer questions and guide visitors towards an enquiry.'],
-      ['Company websites','We connect your services to past projects and help visitors choose a specialist or request a quote.'],
-      ['Online stores','We design catalogues, filters and product pages. We test every step from search to checkout.']
+      ['Landing pages','We present your product on one page, show examples, answer questions and guide visitors towards an enquiry.','Discuss a landing page'],
+      ['Company websites','We connect your services to past projects and help visitors choose a specialist or request a quote.','Discuss a company website'],
+      ['Online stores','We design catalogues, filters and product pages. We test every step from search to checkout.','Discuss an online store']
     ],
-    team:'Choose a partner',choose:'Choose a partner',
+    team:'Our team',
+    teamLead:'Choose who you’d like to work with on your project. It’s optional: you can send an enquiry without choosing.',
     people:[
       {
         name:'Evgeniy',role:'Business architect',action:'Choose Evgeniy',
@@ -67,17 +69,20 @@ const translations={
         expertise:'He works through every detail so your systems can run without constant attention.'
       }
     ],
+    process:'How we work',
     about:'We’re a web studio. We start by asking what visitors need to do on your site. Then we build a prototype, develop a visual style and use motion to draw attention to what matters.',
     faq:[
       ['What do you need to get started?','Tell us about your business, your audience and what you want the site to achieve. Include links to any brand guidelines, photos or websites you like.'],
       ['How does launch work?','We agree on the structure and design, build the pages and add your content. Before launch, we test the mobile layout, forms and links.']
     ],
-    start:'Ready to start',partner:'Your project partner',change:'Change',
+    start:'Have a project',partner:'Your project partner',change:'Change',unselect:'Remove partner',
+    kind:'What kind of website do you need?',kinds:['Landing page','Company website','Online store','Not sure yet'],
+    request:'About the project',hint:'What your company does, what the website is for, links to examples.',contact:'Your email',
     label:'Tell us about your project. We’ll reply by email.',
-    send:'Send enquiry ↗',email:'Open email ↗',copy:'Copy text',top:'Back to top ↑',
+    send:'Send enquiry →',email:'Open email ↗',copy:'Copy text',top:'Back to top ↑',
     form:{
       subject:'Project enquiry — Montana Studio',
-      fields:['Website type','About the company','Website goals','Links and examples'],
+      type:'Website type',
       greeting:name=>'Hi '+name+', what do you think about this?',
       empty:'Tell us a little about the project before sending.',
       sending:'Sending…',shared:'Enquiry accepted. We’ll reply by email.',
@@ -89,9 +94,9 @@ const translations={
   me:{
     language:'Izaberite jezik',
     title:'Montana Studio — Dizajn i izrada sajtova',
-    nav:['Studio','Usluge','Radovi'],discuss:'Pričajmo o projektu　↗',
+    nav:['Radovi','Usluge','Tim','Kako radimo'],discuss:'Pričajmo o projektu　↓',
     explorer:'Pjevačica u ljubičastoj jakni s mikrofonom i muškarac u svijetlom odijelu stoje leđima okrenuti jedno drugom',
-    hello:'Ćao!',speech:'Kako si? Mislim da sajt treba da probudi emociju, a ne samo da predstavi usluge. Šta ti misliš?',
+    hello:'Ćao!',speech:'Sajt treba da probudi emociju, a ne samo da nabroji usluge. Upravo takve pravimo.',
     tagline:['Veb studio','Dizajn i izrada sajtova','za kompanije'],
     strip:['Veb dizajn','Razvoj','Animacija','Onlajn prodavnice','UX/UI','Odredišne stranice'],
     work:'Naši radovi',carousel:'Karusel',previous:'Prethodni projekat',next:'Sljedeći projekat',
@@ -114,12 +119,14 @@ const translations={
        'Čitaoci mogu da odaberu temu ili podtemu, pronađu određenu vijest i uporede kako o njoj izvještavaju različiti mediji.']
     ],
     services:'Usluge',
+    servicesLead:'Izaberite šta vam treba i dodaćemo to u upit.',
     offers:[
-      ['Odredišne stranice','Predstavljamo proizvod na jednoj stranici. Biramo primjere, odgovaramo na pitanja i vodimo posjetioce do slanja upita.'],
-      ['Sajtovi kompanija','Povezujemo usluge sa realizovanim projektima i pomažemo posjetiocima da izaberu stručnjaka ili zatraže ponudu.'],
-      ['Onlajn prodavnice','Osmišljavamo katalog, filtere i stranice proizvoda. Provjeravamo svaki korak od pretrage do narudžbine.']
+      ['Odredišne stranice','Predstavljamo proizvod na jednoj stranici. Biramo primjere, odgovaramo na pitanja i vodimo posjetioce do slanja upita.','Razgovarajmo o stranici'],
+      ['Sajtovi kompanija','Povezujemo usluge sa realizovanim projektima i pomažemo posjetiocima da izaberu stručnjaka ili zatraže ponudu.','Razgovarajmo o sajtu'],
+      ['Onlajn prodavnice','Osmišljavamo katalog, filtere i stranice proizvoda. Provjeravamo svaki korak od pretrage do narudžbine.','Razgovarajmo o prodavnici']
     ],
-    team:'Izaberite partnera',choose:'Izaberite partnera',
+    team:'Naš tim',
+    teamLead:'Izaberite s kim želite da radite na projektu. Nije obavezno: upit možete poslati i bez izbora.',
     people:[
       {
         name:'Jevgenij',role:'Poslovni arhitekta',action:'Izaberite Jevgenija',
@@ -140,17 +147,20 @@ const translations={
         expertise:'Misli na svaki detalj i pravi sisteme koji rade bez vašeg stalnog nadzora.'
       }
     ],
+    process:'Kako radimo',
     about:'Mi smo veb studio. Prvo utvrđujemo šta posjetilac treba da uradi na sajtu. Zatim pravimo prototip, osmišljavamo vizuelni stil i koristimo animaciju da istaknemo ono što je važno.',
     faq:[
       ['Šta je potrebno za početak?','Recite nam nešto o kompaniji, publici i cilju sajta. Ako imate vizuelni identitet, fotografije ili primjere sajtova, dodajte linkove u upit.'],
       ['Kako izgleda pokretanje sajta?','Dogovaramo strukturu i dizajn, pravimo stranice i unosimo sadržaj. Prije objave provjeravamo mobilnu verziju, obrasce i linkove.']
     ],
-    start:'Da počnemo',partner:'Vaš partner na projektu',change:'Promijeni',
+    start:'Imate projekat',partner:'Vaš partner na projektu',change:'Promijeni',unselect:'Ukloni partnera',
+    kind:'Kakav sajt vam treba?',kinds:['Odredišna stranica','Sajt kompanije','Onlajn prodavnica','Još ne znam'],
+    request:'O projektu',hint:'Čime se kompanija bavi, čemu sajt služi, linkovi do primjera.',contact:'Vaš email',
     label:'Opišite projekat. Odgovorićemo vam mejlom.',
-    send:'Pošalji upit ↗',email:'Otvori e-poštu ↗',copy:'Kopiraj tekst',top:'Na vrh ↑',
+    send:'Pošalji upit →',email:'Otvori e-poštu ↗',copy:'Kopiraj tekst',top:'Na vrh ↑',
     form:{
       subject:'Upit za projekat — Montana Studio',
-      fields:['Vrsta sajta','O kompaniji','Cilj sajta','Linkovi i primjeri'],
+      type:'Vrsta sajta',
       greeting:name=>'Ćao, '+({Jevgenij:'Jevgenije',Ilja:'Ilja',Rodion:'Rodione'}[name]||name)+', šta misliš o ovome?',
       empty:'Prije slanja napišite nešto o projektu.',
       sending:'Šaljemo…',shared:'Upit je primljen. Odgovorićemo vam mejlom.',
@@ -162,9 +172,9 @@ const translations={
   de:{
     language:'Sprache wählen',
     title:'Montana Studio — Webdesign und Entwicklung',
-    nav:['Studio','Leistungen','Projekte'],discuss:'Projekt besprechen　↗',
+    nav:['Projekte','Leistungen','Team','Ablauf'],discuss:'Projekt besprechen　↓',
     explorer:'Eine Sängerin in einer violetten Jacke mit Mikrofon und ein Mann im hellen Anzug stehen Rücken an Rücken',
-    hello:'Hallo!',speech:'Wie geht’s dir? Ich finde, eine Website sollte ein Gefühl vermitteln und nicht nur Leistungen aufzählen. Wie siehst du das?',
+    hello:'Hallo!',speech:'Eine Website sollte ein Gefühl vermitteln und nicht nur Leistungen aufzählen. Genau solche bauen wir.',
     tagline:['Webstudio','Webdesign und Entwicklung','für Unternehmen'],
     strip:['Webdesign','Entwicklung','Animation','Onlineshops','UX/UI','Landingpages'],
     work:'Unsere Projekte',carousel:'Karussell',previous:'Vorheriges Projekt',next:'Nächstes Projekt',
@@ -187,12 +197,14 @@ const translations={
        'Sie können Themen und Unterthemen auswählen, nach einer bestimmten Nachricht suchen und die Berichterstattung verschiedener Medien vergleichen.']
     ],
     services:'Leistungen',
+    servicesLead:'Wählen Sie, was Sie brauchen. Wir übernehmen es in Ihre Anfrage.',
     offers:[
-      ['Landingpages','Wir präsentieren Ihr Produkt auf einer Seite, zeigen Beispiele, beantworten Fragen und führen Besucher zur Anfrage.'],
-      ['Firmenwebsites','Wir verknüpfen Ihre Leistungen mit passenden Projekten. So finden Besucher die richtige Ansprechperson oder können ein Angebot anfordern.'],
-      ['Onlineshops','Wir gestalten Katalog, Filter und Produktseiten. Vom ersten Suchbegriff bis zur Bestellung prüfen wir jeden Schritt.']
+      ['Landingpages','Wir präsentieren Ihr Produkt auf einer Seite, zeigen Beispiele, beantworten Fragen und führen Besucher zur Anfrage.','Landingpage besprechen'],
+      ['Firmenwebsites','Wir verknüpfen Ihre Leistungen mit passenden Projekten. So finden Besucher die richtige Ansprechperson oder können ein Angebot anfordern.','Firmenwebsite besprechen'],
+      ['Onlineshops','Wir gestalten Katalog, Filter und Produktseiten. Vom ersten Suchbegriff bis zur Bestellung prüfen wir jeden Schritt.','Onlineshop besprechen']
     ],
-    team:'Partner wählen',choose:'Partner wählen',
+    team:'Unser Team',
+    teamLead:'Wählen Sie, mit wem Sie am Projekt arbeiten möchten. Das ist optional: Sie können Ihre Anfrage auch ohne Auswahl senden.',
     people:[
       {
         name:'Jewgeni',role:'Business-Architekt',action:'Jewgeni wählen',
@@ -213,17 +225,20 @@ const translations={
         expertise:'Er denkt an jedes Detail und baut Systeme, die ohne Ihr ständiges Zutun laufen.'
       }
     ],
+    process:'Unser Ablauf',
     about:'Wir sind ein Webstudio. Zuerst klären wir, was Besucher auf Ihrer Website tun sollen. Dann erstellen wir einen Prototyp, entwickeln den visuellen Stil und setzen Animationen dort ein, wo sie den Blick auf das Wesentliche lenken.',
     faq:[
       ['Was brauchen Sie für den Start?','Erzählen Sie uns von Ihrem Unternehmen, Ihrer Zielgruppe und dem Ziel der Website. Verlinken Sie gerne Ihr Corporate Design, Fotos oder Websites, die Ihnen gefallen.'],
       ['Wie geht die Website online?','Wir stimmen Struktur und Design mit Ihnen ab, bauen die Seiten und pflegen die Inhalte ein. Vor dem Start prüfen wir die mobile Ansicht, die Formulare und alle Links.']
     ],
-    start:'Projekt starten',partner:'Ihr Projektpartner',change:'Ändern',
+    start:'Projekt besprechen',partner:'Ihr Projektpartner',change:'Ändern',unselect:'Partner entfernen',
+    kind:'Was für eine Website brauchen Sie?',kinds:['Landingpage','Firmenwebsite','Onlineshop','Weiß ich noch nicht'],
+    request:'Über das Projekt',hint:'Was Ihr Unternehmen macht, wofür die Website gedacht ist, Links zu Beispielen.',contact:'Ihre E-Mail-Adresse',
     label:'Beschreiben Sie Ihr Projekt. Wir antworten per E-Mail.',
-    send:'Anfrage senden ↗',email:'E-Mail öffnen ↗',copy:'Text kopieren',top:'Nach oben ↑',
+    send:'Anfrage senden →',email:'E-Mail öffnen ↗',copy:'Text kopieren',top:'Nach oben ↑',
     form:{
       subject:'Projektanfrage — Montana Studio',
-      fields:['Art der Website','Über das Unternehmen','Ziel der Website','Links und Beispiele'],
+      type:'Art der Website',
       greeting:name=>'Hallo '+name+', was hältst du davon?',
       empty:'Beschreiben Sie vor dem Senden kurz Ihr Projekt.',
       sending:'Wird gesendet…',shared:'Anfrage angenommen. Wir antworten per E-Mail.',
