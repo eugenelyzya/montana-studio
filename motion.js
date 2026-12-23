@@ -176,17 +176,119 @@ const tones=['64 164 255','245 155 56','160 98 255','84 137 255','244 74 91']
 let current=0
 portfolio.prepend(screens)
 screens.append(...panels)
+// Some renderers accept perspective() but flatten the result to an affine
+// transform. A projected rectangle must have sides of different heights.
+function projectsDepth(){
+  const probe=document.createElement('div')
+  probe.style.cssText='position:absolute;visibility:hidden;width:200px;height:100px;transform:perspective(300px) rotateY(45deg)'
+  const sides=[0,100].map(left=>{
+    const edge=document.createElement('span')
+    edge.style.cssText='position:absolute;top:0;height:100%;width:1px;left:'+left+'%'
+    probe.append(edge)
+    return edge
+  })
+  screens.append(probe)
+  const [a,b]=sides.map(edge=>edge.getBoundingClientRect().height)
+  probe.remove()
+  return Math.abs(a-b)>10
+}
+const flatRenderer=!projectsDepth()
+screens.classList.toggle('projected',flatRenderer)
 panels.forEach(panel=>{
   const image=panel.querySelector('img')
   image.draggable=false
   panel.style.setProperty('--reflection','url("'+image.getAttribute('src')+'")')
+  if(flatRenderer)image.addEventListener('load',()=>projectPanel(panel))
 })
+
+// In software WebKit, cache a projected surface for each visible slot.
+// Only the 2D position and opacity change while sliding between projects.
+function projectPanel(panel){
+  const slot=Number(panel.dataset.slot)
+  const image=panel.querySelector('img')
+  if(!image.naturalWidth||Math.abs(slot)>1)return
+  const name=slot===0?'center':slot<0?'left':'right'
+  if(panel.querySelector('.'+name))return
+  const canvas=document.createElement('canvas')
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return
+  const resolution=Math.min(1,Math.max(.5,Math.max(screen.width,innerWidth)*devicePixelRatio/1900))
+  const W=Math.round((slot?880:1440)*resolution),H=Math.round((slot?644:952)*resolution)
+  canvas.width=W+80
+  canvas.height=H+240
+  canvas.className=name
+  canvas.setAttribute('aria-hidden','true')
+  canvas.style.cssText='width:'+canvas.width/W*100+'%;height:'+canvas.height/H*100+'%;left:'+-40/W*100+'%;top:'+-40/H*100+'%'
+  ctx.translate(40,40)
+  // Normalised corners of the same 82vw camera used by the CSS cards.
+  const topL=slot<0?0:slot>0?.166:.09,topR=slot<0?.166:0
+  const botL=slot<0?1:slot>0?.834:.963,botR=slot<0?.834:1
+  const xL=slot?0:.0195,xR=slot?1:.973
+  const corners=[[xL*W,topL*H],[xR*W,topR*H],[W,botR*H],[0,botL*H]]
+  const frame=new Path2D()
+  frame.moveTo(W/2,(topL+topR)*H/2)
+  for(let i=1;i<=4;i++)frame.arcTo(...corners[i%4],...corners[(i+1)%4],W*.017)
+  frame.closePath()
+  ctx.save()
+  ctx.translate(0,10*resolution)
+  ctx.shadowColor='#0009'
+  ctx.shadowBlur=32
+  ctx.shadowOffsetY=20
+  ctx.fillStyle='#312d40'
+  ctx.fill(frame)
+  ctx.shadowColor='transparent'
+  ctx.translate(0,-5*resolution)
+  ctx.fillStyle='#9893aa'
+  ctx.fill(frame)
+  ctx.restore()
+  ctx.save()
+  ctx.clip(frame)
+  const surface=document.createElement('canvas')
+  surface.width=W
+  surface.height=H
+  const paint=surface.getContext('2d')
+  if(!paint)return
+  const left=botL-topL,right=botR-topR
+  const source=t=>image.naturalWidth*t*left/(right+(left-right)*t)
+  // Resample columns for depth, then rows for the centre screen's pitch.
+  for(let x=0;x<W;x++){
+    const t=x/W,s=source(t)
+    const y=H*(topL+(topR-topL)*t),h=H*(left+(right-left)*t)
+    paint.drawImage(image,s,0,source((x+1)/W)-s,image.naturalHeight,x,y-1,1,h+2)
+  }
+  if(slot)ctx.drawImage(surface,0,0)
+  else for(let y=0;y<H;y++){
+    const l=xL*W*Math.max(0,(botL-y/H)/left),r=W*(xR+(1-xR)*y/H)
+    ctx.drawImage(surface,0,y,W,1,l-1,y,r-l+2,1)
+  }
+  ctx.restore()
+  ctx.strokeStyle='#ffffff70'
+  ctx.lineWidth=2
+  ctx.stroke(frame)
+  if(!slot){
+    ctx.save()
+    ctx.translate(0,2*H+16*resolution)
+    ctx.scale(1,-1)
+    ctx.globalAlpha=.32
+    ctx.drawImage(canvas,40,40,W,H,0,0,W,H)
+    ctx.restore()
+    const fade=ctx.createLinearGradient(0,H+10*resolution,0,H+170*resolution)
+    fade.addColorStop(0,'transparent')
+    fade.addColorStop(1,'#000')
+    ctx.globalCompositeOperation='destination-out'
+    ctx.fillStyle=fade
+    ctx.fillRect(-40,H+10*resolution,W+80,200)
+  }
+  panel.append(canvas)
+  panel.classList.add('surface-ready')
+}
 function positionScreens(){
   screens.style.setProperty('--light',tones[current])
   panels.forEach((panel,i)=>{
     const half=Math.floor(projects.length/2)
     const slot=(i-current+projects.length+half)%projects.length-half
     panel.dataset.slot=slot
+    if(flatRenderer)projectPanel(panel)
     panel.inert=slot!==0
     panel.setAttribute('aria-hidden',String(slot!==0))
 

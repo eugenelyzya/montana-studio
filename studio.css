@@ -209,24 +209,40 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 }
 
 /* The centre screen is the only active link. Keep all five mounted for transitions. */
-.screens{position:relative;isolation:isolate;grid-area:1/1;aspect-ratio:1.87;perspective:82vw;overflow:hidden;border-radius:26px;background:#121019;touch-action:pan-y pinch-zoom}
+.screens{position:relative;isolation:isolate;grid-area:1/1;aspect-ratio:1.87;overflow:hidden;border-radius:clamp(12px,3.4vw,26px);background:#121019;touch-action:pan-y pinch-zoom}
 .screens:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 92%,rgb(var(--light)/.46),transparent 66%),radial-gradient(ellipse at 50% 0%,rgb(var(--light)/.21),transparent 80%)}
 .screens:after{content:"";position:absolute;bottom:0;left:14%;width:72%;height:8%;background:radial-gradient(ellipse,rgb(var(--light)/.44),transparent 66%);pointer-events:none}
+/* Project each card independently. WebKit can flatten the perspective of
+   a clipped, isolated parent. Keep the same transform order in every slot. */
 .screens .case{
- position:absolute;top:9%;left:17%;width:66%;padding:0;overflow:visible;
+ position:absolute;top:9%;left:17%;width:66%;padding:0;overflow:visible;perspective:none;
  background:#18171e;border:1px solid #ffffff66;border-radius:clamp(6px,1vw,20px);
  box-shadow:0 2px 0 #9893aa,0 clamp(4px,.48vw,9px) 0 #312d40,0 22px 38px #0008;
- transform:rotateX(calc(6deg + var(--pitch,0deg))) rotateY(calc(-11deg + var(--yaw,0deg)));
+ transform:perspective(82vw) translate3d(var(--slide-x,0%),0,var(--slide-z,0px))
+           rotateX(var(--slide-pitch,0deg)) rotateY(var(--slide-yaw,0deg)) scale(var(--slide-scale,1));
  transition:transform .72s cubic-bezier(.2,.76,.24,1),opacity .55s;
 }
 .screens .case img{border-radius:inherit;box-shadow:none;transform:none;transition:none}
-.screens .case[data-slot="0"]{z-index:2}
-.screens .case[data-slot="-1"],.screens .case[data-slot="1"]{z-index:1;opacity:.62}
-.screens .case[data-slot="-1"]{transform:translate3d(-82%,0,-25vw) rotateY(46deg)}
-.screens .case[data-slot="1"]{transform:translate3d(82%,0,-25vw) rotateY(-46deg)}
-.screens .case[data-slot="-2"],.screens .case[data-slot="2"]{opacity:0;transform:translate3d(0,0,-53vw) scale(.65)}
+.screens .case[data-slot="0"]{z-index:2;--slide-pitch:calc(6deg + var(--pitch,0deg));--slide-yaw:calc(-11deg + var(--yaw,0deg))}
+.screens .case[data-slot="-1"],.screens .case[data-slot="1"]{z-index:1;opacity:.62;--slide-z:-25vw}
+.screens .case[data-slot="-1"]{--slide-x:-82%;--slide-yaw:46deg}
+.screens .case[data-slot="1"]{--slide-x:82%;--slide-yaw:-46deg}
+.screens .case[data-slot="-2"],.screens .case[data-slot="2"]{opacity:0;--slide-z:-53vw;--slide-scale:.65}
 .screens .case:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#ffffff15,transparent 40%);pointer-events:none}
 .screens .case[data-slot="0"]:after{content:"";position:absolute;top:calc(100% + 10px);height:16%;width:100%;left:0;background:var(--reflection) center bottom/100% auto no-repeat;transform:scaleY(-1);opacity:.35;mask-image:linear-gradient(transparent,#000);pointer-events:none}
+/* Match the projected corners when the browser flattens CSS 3D. */
+.screens.projected .case{
+  width:66.5%;height:82.1%;top:6.3%;left:16.75%;border:0;background:none;box-shadow:none;
+  transform:translateX(0) scale(.55)
+}
+.screens.projected .case[data-slot="0"]{transform:translateX(3.53%) scale(1) skew(calc(var(--pitch,0deg)*.25),calc(var(--yaw,0deg)*.2))}
+.screens.projected .case[data-slot="-1"]{transform:translateX(-70.45%) scale(.808,.897)}
+.screens.projected .case[data-slot="1"]{transform:translateX(70.45%) scale(.808,.897)}
+.screens.projected .case:before,.screens.projected .case:after{display:none}
+.screens.projected .surface-ready img{opacity:0}
+.screens.projected canvas{position:absolute;pointer-events:none;opacity:0;transition:opacity .42s}
+.screens.projected [data-slot="-1"] .left,.screens.projected [data-slot="1"] .right,
+.screens.projected [data-slot="0"] .center{opacity:1}
 .case-controls{z-index:3}
 .case-controls button{background:#100e15e8}
 .grid{position:relative;isolation:isolate}
@@ -237,8 +253,6 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
   .grid b{margin-bottom:54px}
 }
 @media(max-width:760px){
-  .screens{aspect-ratio:1.66;border-radius:14px}
-  .screens .case{width:74%;left:13%;top:9%}
   .tunnel{inset:-3%;opacity:.78}
 }
 /* Still frames use the same camera and material on WebGL-free browsers. */
