@@ -3,6 +3,9 @@
   const statusLine=document.querySelector('#status')
   const delivery=document.querySelector('#delivery')
   const email=document.querySelector('#email')
+  const recipient='the.montana.studio@gmail.com'
+  const contact=document.querySelector('#contact')
+  const send=document.querySelector('#send')
   const partnerCards=[...document.querySelectorAll('.partner')]
   const template=()=>studioLanguage.form.fields.map(label=>label+' — ').join('\n')
   const greeting=index=>studioLanguage.form.greeting(partnerCards[index].querySelector('h3').textContent)
@@ -12,7 +15,7 @@
     statusLine.textContent=key?studioLanguage.form[key]:''
   }
   function prepareEmail(){
-    email.href='mailto:?subject='+encodeURIComponent(studioLanguage.form.subject)+'&body='+encodeURIComponent(field.value.trim())
+    email.href='mailto:'+recipient+'?subject='+encodeURIComponent(studioLanguage.form.subject)+'&body='+encodeURIComponent(field.value.trim()+'\n\n'+contact.value.trim())
   }
   field.value=template()
   document.addEventListener('studio:language',event=>{
@@ -51,34 +54,48 @@
       if(!card.dispatchEvent(selection))event.preventDefault()
     })
   })
-  field.oninput=()=>{
+  field.oninput=contact.oninput=()=>{
     status()
+    if(!field.readOnly)send.disabled=false
     delivery.hidden=true
   }
-  document.querySelector('#send').onclick=async()=>{
+  send.onclick=async()=>{
     const text=field.value.trim()
     status()
     delivery.hidden=true
-    if(!text){
+    const prompts=studioLanguage.form.fields.map(label=>label+' —')
+    if(!text.split('\n').some(line=>line.trim()&&line.trim()!==opening&&!prompts.includes(line.trim()))){
       status('empty')
       field.focus()
       return
     }
+    if(!contact.reportValidity())return
     const flight=phase=>field.dispatchEvent(new CustomEvent('flight',{detail:phase}))
+    const body=new URLSearchParams({email:contact.value.trim(),message:text,_subject:studioLanguage.form.subject})
+    if(selected!==undefined)body.set('Partner',partnerCards[selected].querySelector('h3').textContent)
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),15000)
+    send.disabled=field.readOnly=contact.readOnly=true
+    status('sending')
     flight('launch')
-    if(navigator.share){
-      try{
-        await navigator.share({title:studioLanguage.form.subject,text})
-        status('shared')
-        flight('handoff')
-        return
-      }catch(error){
-        if(error.name==='AbortError'){flight('cancel');return}
-      }
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/'+recipient,{
+        method:'POST',headers:{Accept:'application/json'},body,signal:controller.signal
+      })
+      const data=await res.json()
+      if(!res.ok||String(data.success)!=='true'||/activat|confirm your email/i.test(data.message))throw Error('Unconfirmed')
+      status('shared')
+      flight('handoff')
+    }catch{
+      flight('cancel')
+      prepareEmail()
+      delivery.hidden=false
+      send.disabled=false
+      status('fallback')
+    }finally{
+      clearTimeout(timer)
+      field.readOnly=contact.readOnly=false
     }
-    prepareEmail()
-    delivery.hidden=false
-    status('fallback')
   }
   document.querySelector('#copy').onclick=async()=>{
     try{

@@ -1,4 +1,4 @@
-// Russian page copy is read from the HTML. Form strings are also used by the share sheet.
+// Russian page copy is read from the HTML.
 const translations={
   ru:{
     language:'Выбрать язык',
@@ -7,8 +7,8 @@ const translations={
       fields:['Тип сайта','О компании','Цель сайта','Ссылки и примеры'],
       greeting:name=>'Привет, '+name+', что думаешь об этом?',
       empty:'Расскажите немного о проекте перед отправкой.',
-      shared:'Заявка передана выбранному приложению.',
-      fallback:'Укажите получателя в письме или вставьте текст в мессенджер.',
+      sending:'Отправляем…',shared:'Заявка принята. Ответим на ваш email.',
+      fallback:'Отправка не подтверждена. Отправьте письмо на the.montana.studio@gmail.com.',
       copied:'Текст скопирован. Вставьте его в сообщение.',
       manual:'Скопируйте выделенный текст вручную.'
     }
@@ -73,15 +73,15 @@ const translations={
       ['How does launch work?','We agree on the structure and design, build the pages and add your content. Before launch, we test the mobile layout, forms and links.']
     ],
     start:'Ready to start',partner:'Your project partner',change:'Change',
-    label:'Tell us about your project. In the next step, choose an app and a recipient.',
+    label:'Tell us about your project. We’ll reply by email.',
     send:'Send enquiry ↗',email:'Open email ↗',copy:'Copy text',top:'Back to top ↑',
     form:{
       subject:'Project enquiry — Montana Studio',
       fields:['Website type','About the company','Website goals','Links and examples'],
       greeting:name=>'Hi '+name+', what do you think about this?',
       empty:'Tell us a little about the project before sending.',
-      shared:'Your enquiry has been passed to the selected app.',
-      fallback:'Add a recipient in your email app or paste the text into a message.',
+      sending:'Sending…',shared:'Enquiry accepted. We’ll reply by email.',
+      fallback:'Submission unconfirmed. Please email the.montana.studio@gmail.com.',
       copied:'Text copied. Paste it into your message.',
       manual:'Copy the selected text manually.'
     }
@@ -146,15 +146,15 @@ const translations={
       ['Kako izgleda pokretanje sajta?','Dogovaramo strukturu i dizajn, pravimo stranice i unosimo sadržaj. Prije objave provjeravamo mobilnu verziju, obrasce i linkove.']
     ],
     start:'Da počnemo',partner:'Vaš partner na projektu',change:'Promijeni',
-    label:'Opišite projekat. U sljedećem koraku izaberite aplikaciju i primaoca.',
+    label:'Opišite projekat. Odgovorićemo vam mejlom.',
     send:'Pošalji upit ↗',email:'Otvori e-poštu ↗',copy:'Kopiraj tekst',top:'Na vrh ↑',
     form:{
       subject:'Upit za projekat — Montana Studio',
       fields:['Vrsta sajta','O kompaniji','Cilj sajta','Linkovi i primjeri'],
       greeting:name=>'Ćao, '+({Jevgenij:'Jevgenije',Ilja:'Ilja',Rodion:'Rodione'}[name]||name)+', šta misliš o ovome?',
       empty:'Prije slanja napišite nešto o projektu.',
-      shared:'Upit je proslijeđen izabranoj aplikaciji.',
-      fallback:'Unesite primaoca u e-poruci ili nalijepite tekst u aplikaciju za dopisivanje.',
+      sending:'Šaljemo…',shared:'Upit je primljen. Odgovorićemo vam mejlom.',
+      fallback:'Slanje nije potvrđeno. Pišite na the.montana.studio@gmail.com.',
       copied:'Tekst je kopiran. Nalijepite ga u poruku.',
       manual:'Ručno kopirajte označeni tekst.'
     }
@@ -219,15 +219,15 @@ const translations={
       ['Wie geht die Website online?','Wir stimmen Struktur und Design mit Ihnen ab, bauen die Seiten und pflegen die Inhalte ein. Vor dem Start prüfen wir die mobile Ansicht, die Formulare und alle Links.']
     ],
     start:'Projekt starten',partner:'Ihr Projektpartner',change:'Ändern',
-    label:'Beschreiben Sie Ihr Projekt. Wählen Sie im nächsten Schritt eine App und einen Empfänger aus.',
+    label:'Beschreiben Sie Ihr Projekt. Wir antworten per E-Mail.',
     send:'Anfrage senden ↗',email:'E-Mail öffnen ↗',copy:'Text kopieren',top:'Nach oben ↑',
     form:{
       subject:'Projektanfrage — Montana Studio',
       fields:['Art der Website','Über das Unternehmen','Ziel der Website','Links und Beispiele'],
       greeting:name=>'Hallo '+name+', was hältst du davon?',
       empty:'Beschreiben Sie vor dem Senden kurz Ihr Projekt.',
-      shared:'Ihre Anfrage wurde an die ausgewählte App übergeben.',
-      fallback:'Geben Sie einen Empfänger in der E-Mail an oder fügen Sie den Text in eine Nachricht ein.',
+      sending:'Wird gesendet…',shared:'Anfrage angenommen. Wir antworten per E-Mail.',
+      fallback:'Versand nicht bestätigt. Schreiben Sie an the.montana.studio@gmail.com.',
       copied:'Text kopiert. Fügen Sie ihn in Ihre Nachricht ein.',
       manual:'Kopieren Sie den markierten Text manuell.'
     }

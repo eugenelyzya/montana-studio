@@ -10,7 +10,7 @@ const fullMotion=new URL(location.href).searchParams.get('motion')==='full'
 if(fullMotion)document.documentElement.classList.add('motion-full')
 const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: reduce)')
 </script>
-<link rel="stylesheet" href="studio.css?v=editorial-01">
+<link rel="stylesheet" href="studio.css?v=mail-01">
 <header id="top">
   <a class="logo" href="#top">Montana Studio</a>
   <nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav>
@@ -118,10 +118,10 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
 <div class="flight" aria-hidden="true"><canvas></canvas></div>
 <div class="brief-form">
 <div id="selected-partner" hidden><img alt="" width="52" height="52"><div><small>Ваш партнёр по проекту</small><strong></strong></div><a href="#partners">Сменить</a></div>
-<label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request" rows="10"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
+<label for="request">Расскажите о проекте. Ответим на ваш email.</label><textarea id="request" rows="10"></textarea><input id="contact" type="email" required autocomplete="email" placeholder="Email" aria-label="Email" maxlength="254"><button class="pill" id="send" type="button">Отправить заявку ↗</button>
 <div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
 <output id="status" aria-live="polite"></output></div></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="#top">Наверх ↑</a></footer>
-<script src="locales.js?v=editorial-01"></script>
-<script src="language.js?v=editorial-01"></script>
-<script src="brief.js?v=lang-01"></script>
-<script src="motion.js?v=perspective-04"></script><script src="chrome-art.js?v=motion-03"></script><script src="flight.js?v=motion-03"></script><script src="partners.js?v=editorial-01"></script></html>
+<script src="locales.js?v=mail-01"></script>
+<script src="language.js?v=mail-01"></script>
+<script src="brief.js?v=mail-01"></script>
+<script src="motion.js?v=perspective-04"></script><script src="chrome-art.js?v=motion-03"></script><script src="flight.js?v=motion-03"></script><script src="partners.js?v=mail-01"></script></html>

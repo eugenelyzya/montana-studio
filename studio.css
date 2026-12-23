@@ -52,7 +52,7 @@ details{padding:22px 0;border-bottom:1px solid var(--line)}summary{font-size:22p
 .grid b{font:750 44px Unbounded;color:var(--accent);display:block;margin-bottom:56px}.grid p{font-size:16px;margin-bottom:0}
 #services{padding-top:0}#about{padding-top:0}
 #brief{width:100%;padding:6vw 5%;background:radial-gradient(ellipse at 90% 80%,#57318a,transparent 65%),#20152d}
-textarea{display:block;margin:20px 0;width:100%;max-width:760px;min-height:150px;padding:20px;font:inherit;color:inherit;background:#110c1999;border:1px solid var(--line);border-radius:14px}
+textarea,#contact{display:block;margin:20px 0;width:100%;max-width:760px;min-height:150px;padding:20px;font:inherit;color:inherit;background:#110c1999;border:1px solid var(--line);border-radius:14px}
 #status{display:block;margin-top:12px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.grid div{padding:24px}.grid b{margin-bottom:18px}nav{gap:18px}}
 @media(max-width:760px){
@@ -276,7 +276,7 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 #send{transition:translate .26s ease-out,background-color .24s,color .24s,transform .25s}
 #status{min-height:1.45em}
 #brief textarea{resize:vertical;transition:border-color .25s,box-shadow .25s}
-#brief textarea:focus{outline:none;border-color:#7bf5b5;box-shadow:0 0 0 3px #6be6991f,0 0 32px #873ff033}
+#contact{min-height:0;font-size:16px;padding:15px 20px}#contact::placeholder{color:#cec8da}#send:disabled{opacity:.65;cursor:default}#brief textarea:focus,#contact:focus{outline:none;border-color:#7bf5b5;box-shadow:0 0 0 3px #6be6991f,0 0 32px #873ff033}
 @media(max-width:760px){
  #brief{grid-template-columns:100%;padding-top:44px;padding-bottom:36px}
  #brief h2{margin-bottom:0}
