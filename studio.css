@@ -56,12 +56,12 @@ details[open] summary:after{transform:rotate(45deg)}
 summary:hover{color:var(--accent)}
 details p{margin:0 0 20px}
 .lead{margin:calc(-2*var(--vw)) 0 calc(3*var(--vw));max-width:62ch}
-#about details{max-width:760px}
+#questions details{max-width:760px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grid div{padding:calc(2.3*var(--vw));background:linear-gradient(140deg,#292432,#191520);border-radius:18px;border:1px solid var(--line);transition:.35s}
 .grid div:hover{transform:translateY(-8px);border-color:var(--accent)}
 .grid b{font:750 44px Unbounded;color:var(--accent);display:block;margin-bottom:56px}.grid p{font-size:16px;margin-bottom:0}
-#services{padding-top:0}#about{padding-top:0}
+#services,#about,#questions{padding-top:0}
 #brief{width:100%;padding:calc(6*var(--vw)) var(--gutter);background:radial-gradient(ellipse at 90% 80%,#57318a,transparent 65%),#20152d}
 textarea,#contact{display:block;margin:20px 0;width:100%;max-width:760px;min-height:150px;padding:20px;font:inherit;color:inherit;background:#110c1999;border:1px solid #f2effb66;border-radius:14px}
 #status{display:block;margin-top:12px}#status.error{color:#ffb3a7}
@@ -293,6 +293,37 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 @media(max-width:960px){
  .grid:not(.rendered) div::after{top:5px;width:120px;left:auto;right:10px;translate:none}
 }
+/* The fourth service shares the columns of the cards above it, without a model. */
+.wide{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:calc(4.6*var(--vw) + 16px);margin-top:16px;padding:calc(2.3*var(--vw));background:linear-gradient(140deg,#292432,#191520);border:1px solid var(--line);border-radius:22px 38px 24px 42px;transition:.35s}
+.wide b{font:750 44px Unbounded;color:var(--accent);margin-bottom:18px}
+.wide h3{grid-column:1}
+.wide p{grid-area:1/2/3/3;align-self:end;margin:0;font-size:16px}
+.wide a.pill{grid-area:1/3/3/4;border-bottom:0;padding-bottom:0}
+.wide .pill:after{content:"";position:absolute;inset:0;border-radius:inherit}
+.wide:hover{transform:translateY(-8px)}
+.wide:is(:hover,:has(.pill:focus-visible)){border-color:var(--accent)}
+.wide:hover .pill,.wide .pill:focus-visible{background:none;color:var(--accent);transform:none}
+.wide:hover .pill span{transform:translateY(3px)}
+/* Reading lists: a rule above each item and no card, because they do not open anything. */
+.extras-title{margin:calc(4*var(--vw)) 0 24px}
+.extras,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 32px;margin:0;padding:0;list-style:none}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(3*var(--vw))}
+:is(.extras,.steps) li{padding:18px 0;border-top:1px solid var(--line)}
+:is(.extras,.steps) p{margin:8px 0 0;font-size:16px}
+.extras strong{font-size:18px;font-weight:600}
+.steps b{display:block;margin-bottom:14px;font:600 15px Unbounded;color:var(--accent)}
+.steps h3{font-size:20px}
+@media(max-width:960px){
+  .wide{display:block;padding:24px}
+  .wide b{display:block}
+  .wide p{margin:16px 0 22px}
+  .extras,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .extras-title{margin-top:40px}
+  .extras,.steps{grid-template-columns:1fr;gap:0}
+  .steps{margin-top:26px}
+}
 #delivery:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 #delivery .pill{background:var(--black);color:var(--cream);border:1px solid var(--line)}
 #delivery .pill:hover{border-color:var(--accent)}
@@ -393,13 +424,13 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
 /* What the partner does for the client leads. The backstory supports it. */
 .partner .expertise{padding-left:14px;border-left:2px solid var(--aura);color:var(--cream);font-size:clamp(16px,calc(1.27*var(--vw)),17px);font-weight:600;line-height:1.4}
 .partner .story{color:#a39cb0;font-size:14px}
-:is(.partner,.grid) .pill{
+:is(.partner,.grid,.wide) .pill{
   display:flex;gap:10px;align-items:center;justify-content:space-between;align-self:end;
   min-height:53px;color:var(--cream);background:none;border-radius:0;
   border-block:1px solid var(--line);padding:11px 0;font-size:clamp(16px,calc(1.13*var(--vw)),21px);
   transition:color .3s,border-color .3s;
 }
-:is(.partner,.grid) .pill span{color:var(--aura,var(--accent));font:400 1.5em/1 Onest;transition:transform .35s}
+:is(.partner,.grid,.wide) .pill span{color:var(--aura,var(--accent));font:400 1.5em/1 Onest;transition:transform .35s}
 .partner .pill:is(:hover,:focus-visible),.partner.chosen .pill{color:var(--aura);border-color:var(--aura);transform:none}
 .partner .pill:is(:hover,:focus-visible) span,.grid > div:hover .pill span{transform:translateY(3px)}
 .partner:is(.lit,:focus-within,.chosen){--tone:.96;--depth:1.065;--heading-shift:7%}
@@ -413,7 +444,7 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
   position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:block;
   transform-origin:0 0;object-fit:cover;will-change:transform;
 }
-.to-brief :is(#partners,#about,#brief) :is(canvas,h2 i),.to-brief #brief:after{animation-play-state:paused!important}
+.to-brief :is(#partners,#about,#questions,#brief) :is(canvas,h2 i),.to-brief #brief:after{animation-play-state:paused!important}
 @media(max-width:900px){
   #partners h2{font-size:calc(6.6*var(--vw))}
   .credit,.credit span:first-child{gap:8px}

@@ -10,7 +10,7 @@ const fullMotion=new URL(location.href).searchParams.get('motion')==='full'
 if(fullMotion)document.documentElement.classList.add('motion-full')
 const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: reduce)')
 </script>
-<link rel="stylesheet" href="studio.css?v=ux-02">
+<link rel="stylesheet" href="studio.css?v=ux-03">
 <header>
   <a class="logo" href="#top">Montana Studio</a>
   <nav><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#partners">Команда</a><a href="#about">Как работаем</a></nav>
@@ -72,7 +72,17 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
   </article>
 </div>
 </section>
-<section id="services"><h2>Услуги<em>.</em></h2><p class="lead">Выберите, что вам нужно, — добавим это в заявку.</p><div class="grid"><div><b>01</b><h3>Лендинги</h3><p>Показываем продукт на одной странице. Подбираем примеры, отвечаем на вопросы и ведём к заявке.</p><a class="pill" href="#brief">Обсудить лендинг <span aria-hidden="true">↓</span></a></div><div><b>02</b><h3>Сайты компаний</h3><p>Связываем услуги с проектами и помогаем посетителю выбрать специалиста или запросить расчёт.</p><a class="pill" href="#brief">Обсудить сайт компании <span aria-hidden="true">↓</span></a></div><div><b>03</b><h3>Интернет-магазины</h3><p>Проектируем каталог, фильтры и карточки товаров. Проверяем весь путь от поиска до заказа.</p><a class="pill" href="#brief">Обсудить магазин <span aria-hidden="true">↓</span></a></div></div></section>
+<section id="services"><h2>Услуги<em>.</em></h2><p class="lead">Выберите, что вам нужно, — добавим это в заявку.</p><div class="grid"><div><b>01</b><h3>Лендинги</h3><p>Показываем продукт на одной странице. Подбираем примеры, отвечаем на вопросы и ведём к заявке.</p><a class="pill" href="#brief">Обсудить лендинг <span aria-hidden="true">↓</span></a></div><div><b>02</b><h3>Сайты компаний</h3><p>Связываем услуги с проектами и помогаем посетителю выбрать специалиста или запросить расчёт.</p><a class="pill" href="#brief">Обсудить сайт компании <span aria-hidden="true">↓</span></a></div><div><b>03</b><h3>Интернет-магазины</h3><p>Проектируем каталог, фильтры и карточки товаров, подключаем оплату. Проверяем весь путь от поиска до заказа.</p><a class="pill" href="#brief">Обсудить магазин <span aria-hidden="true">↓</span></a></div></div>
+<div class="wide"><b>04</b><h3>Веб-сервисы</h3><p>Личные кабинеты, внутренние системы и SaaS с ролями пользователей, оплатой и админ-панелью.</p><a class="pill" href="#brief">Обсудить веб-сервис <span aria-hidden="true">↓</span></a></div>
+<h3 class="extras-title">Что ещё берём на себя</h3>
+<ul class="extras">
+<li><strong>Интеграции</strong><p>Подключаем CRM, базы данных и другие сервисы по API.</p></li>
+<li><strong>ИИ-ассистент</strong><p>Отвечает посетителям по вашим материалам и передаёт заявки менеджеру.</p></li>
+<li><strong>Запуск и перенос</strong><p>Настраиваем хостинг и домен, переносим старый сайт.</p></li>
+<li><strong>Безопасность</strong><p>SSL, фаервол и резервные копии для каждого сайта.</p></li>
+<li><strong>Аналитика и техническое SEO</strong><p>Настраиваем цели, скорость загрузки, микроразметку и редиректы.</p></li>
+<li><strong>Поддержка</strong><p>Обновления, исправления и новые функции после запуска.</p></li>
+</ul></section>
 <section id="partners" aria-labelledby="partner-heading">
   <h2 id="partner-heading">Наша команда<em>.</em></h2>
   <p class="lead">Выберите, с кем хотите работать над проектом. Это необязательно: заявку можно отправить и без выбора.</p>
@@ -112,9 +122,22 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
     </article>
   </div>
 </section>
-<section id="about"><h2>Как мы работаем<em>.</em></h2><p>Мы — веб-студия. Начинаем с того, что должен сделать человек на сайте. Затем собираем прототип, продумываем визуальный стиль и добавляем анимацию там, где она помогает заметить главное.</p>
-<details><summary>Что нужно для старта?</summary><p>Расскажите о компании, аудитории и цели сайта. Если есть фирменный стиль, фотографии или примеры сайтов, добавьте ссылки в заявку.</p></details>
-<details><summary>Как проходит запуск?</summary><p>Согласуем структуру и дизайн, собираем страницы и наполняем их контентом. Перед запуском проверяем мобильную версию, формы и ссылки.</p></details></section>
+<section id="about"><h2>Как мы работаем<em>.</em></h2><p>Мы — веб-студия. Начинаем с того, что должен сделать человек на сайте.</p>
+<ol class="steps">
+<li><b>01</b><h3>Задача</h3><p>Обсуждаем цель сайта и присылаем техническое задание.</p></li>
+<li><b>02</b><h3>Дизайн</h3><p>Делаем прототип и визуальный стиль. Анимацию добавляем там, где она помогает заметить главное.</p></li>
+<li><b>03</b><h3>Разработка</h3><p>Собираем страницы и наполняем их контентом. Прогресс видно на тестовой версии.</p></li>
+<li><b>04</b><h3>Запуск</h3><p>Проверяем мобильную версию, формы и ссылки, затем публикуем сайт.</p></li>
+</ol></section>
+<section id="questions"><h2>Частые вопросы<em>.</em></h2>
+<details><summary>Что нужно для старта?</summary><p>Расскажите о компании, аудитории и цели сайта. Если есть фирменный стиль, макет в Figma или примеры сайтов, добавьте ссылки в заявку.</p></details>
+<details><summary>Сколько времени это займёт?</summary><p>Лендинг — 2–4 недели, сайт компании — 5–8 недель. Магазины и веб-сервисы делаем поэтапно, за 2–6 месяцев.</p></details>
+<details><summary>А если задача изменится по ходу работы?</summary><p>Объём работ фиксируем до старта. Всё новое сначала оцениваем письменно.</p></details>
+<details><summary>Кому принадлежит сайт?</summary><p>Вам. Код, домен и хостинг оформлены на вас. Контент можно менять без нас, а перейти к другой команде — в любой момент.</p></details>
+<details><summary>Что будет после запуска?</summary><p>В период поддержки бесплатно исправляем ошибки в своей работе. Потом можем и дальше обновлять и развивать сайт.</p></details>
+<details><summary>Возьмёте сайт, который делали другие?</summary><p>Да. Проведём аудит, расскажем, что нашли, и исправим проблемы.</p></details>
+<details><summary>Вы пишете тексты и рисуете логотипы?</summary><p>Нет, это работа профильных специалистов. Подскажем, к кому обратиться.</p></details>
+</section>
 <section id="brief" tabindex="-1"><h2>Обсудим проект<em>?</em></h2>
 <div class="flight" aria-hidden="true"><canvas></canvas></div>
 <div class="brief-form">
@@ -124,7 +147,8 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
 <label><input type="radio" name="kind" value="0"><span>Лендинг</span></label>
 <label><input type="radio" name="kind" value="1"><span>Сайт компании</span></label>
 <label><input type="radio" name="kind" value="2"><span>Интернет-магазин</span></label>
-<label><input type="radio" name="kind" value="3"><span>Пока не знаю</span></label>
+<label><input type="radio" name="kind" value="3"><span>Веб-сервис</span></label>
+<label><input type="radio" name="kind" value="4"><span>Пока не знаю</span></label>
 </fieldset>
 <label for="request">О проекте</label><small id="request-hint">Чем занимается компания, зачем нужен сайт, ссылки на примеры.</small>
 <textarea id="request" rows="6" aria-describedby="request-hint"></textarea>
@@ -132,7 +156,7 @@ const studioMotion=matchMedia(fullMotion?'not all':'(prefers-reduced-motion: red
 <button class="pill" id="send" type="button">Отправить заявку →</button>
 <div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
 <output id="status" aria-live="polite"></output></div></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="mailto:the.montana.studio@gmail.com">the.montana.studio@gmail.com</a><a href="#top">Наверх ↑</a></footer>
-<script src="locales.js?v=ux-01"></script>
-<script src="language.js?v=ux-01"></script>
+<script src="locales.js?v=ux-02"></script>
+<script src="language.js?v=ux-02"></script>
 <script src="brief.js?v=ux-01"></script>
 <script src="motion.js?v=ux-01"></script><script src="chrome-art.js?v=motion-03"></script><script src="flight.js?v=motion-03"></script><script src="partners.js?v=ux-01"></script></html>

@@ -45,7 +45,17 @@ const translations={
     offers:[
       ['Landing pages','We present your product on one page, show examples, answer questions and guide visitors towards an enquiry.','Discuss a landing page'],
       ['Company websites','We connect your services to past projects and help visitors choose a specialist or request a quote.','Discuss a company website'],
-      ['Online stores','We design catalogues, filters and product pages. We test every step from search to checkout.','Discuss an online store']
+      ['Online stores','We design catalogues, filters and product pages, and set up payments. We test every step from search to checkout.','Discuss an online store'],
+      ['Web apps','Client portals, internal tools and SaaS products with user roles, payments and an admin panel.','Discuss a web app']
+    ],
+    extrasTitle:'What else we take care of',
+    extras:[
+      ['Integrations','We connect your CRM, databases and other services through their APIs.'],
+      ['AI assistant','Answers visitors using your own content and passes enquiries to your team.'],
+      ['Launch and migration','We set up hosting and your domain, and move your old site across.'],
+      ['Security','SSL, a firewall and backups for every site.'],
+      ['Analytics and technical SEO','We set up conversion tracking, page speed, schema markup and redirects.'],
+      ['Support','Updates, fixes and new features after launch.']
     ],
     team:'Our team',
     teamLead:'Choose who you’d like to work with on your project. It’s optional: you can send an enquiry without choosing.',
@@ -70,13 +80,25 @@ const translations={
       }
     ],
     process:'How we work',
-    about:'We’re a web studio. We start by asking what visitors need to do on your site. Then we build a prototype, develop a visual style and use motion to draw attention to what matters.',
+    about:'We’re a web studio. We start by asking what visitors need to do on your site.',
+    steps:[
+      ['Brief','We discuss what the site is for and send you a technical spec.'],
+      ['Design','We build a prototype and develop a visual style, using motion to draw attention to what matters.'],
+      ['Build','We build the pages and add your content. You can follow progress on a test version.'],
+      ['Launch','We test the mobile layout, forms and links, then publish the site.']
+    ],
+    questions:'Common questions',
     faq:[
-      ['What do you need to get started?','Tell us about your business, your audience and what you want the site to achieve. Include links to any brand guidelines, photos or websites you like.'],
-      ['How does launch work?','We agree on the structure and design, build the pages and add your content. Before launch, we test the mobile layout, forms and links.']
+      ['What do you need to get started?','Tell us about your business, your audience and what you want the site to achieve. If you have brand guidelines, a Figma design or websites you like, include the links.'],
+      ['How long will it take?','A landing page takes 2–4 weeks, a company website 5–8 weeks. Online stores and web apps are built in stages over 2–6 months.'],
+      ['What if the project changes along the way?','We agree on the scope before we start. Anything new is estimated in writing first.'],
+      ['Who owns the website?','You do. The code, domain and hosting are in your name. You can edit content without us and move to another team at any time.'],
+      ['What happens after launch?','During the support period, we fix bugs in our work for free. After that, we can keep updating and improving the site.'],
+      ['Can you take over a site someone else built?','Yes. We audit it, tell you what we found and fix the problems.'],
+      ['Do you write copy or design logos?','No, that’s a job for specialists. We’ll tell you who to ask.']
     ],
     start:'Have a project',partner:'Your project partner',change:'Change',unselect:'Remove partner',
-    kind:'What kind of website do you need?',kinds:['Landing page','Company website','Online store','Not sure yet'],
+    kind:'What kind of website do you need?',kinds:['Landing page','Company website','Online store','Web app','Not sure yet'],
     request:'About the project',hint:'What your company does, what the website is for, links to examples.',contact:'Your email',
     label:'Tell us about your project. We’ll reply by email.',
     send:'Send enquiry →',email:'Open email ↗',copy:'Copy text',top:'Back to top ↑',
@@ -123,7 +145,17 @@ const translations={
     offers:[
       ['Odredišne stranice','Predstavljamo proizvod na jednoj stranici. Biramo primjere, odgovaramo na pitanja i vodimo posjetioce do slanja upita.','Razgovarajmo o stranici'],
       ['Sajtovi kompanija','Povezujemo usluge sa realizovanim projektima i pomažemo posjetiocima da izaberu stručnjaka ili zatraže ponudu.','Razgovarajmo o sajtu'],
-      ['Onlajn prodavnice','Osmišljavamo katalog, filtere i stranice proizvoda. Provjeravamo svaki korak od pretrage do narudžbine.','Razgovarajmo o prodavnici']
+      ['Onlajn prodavnice','Osmišljavamo katalog, filtere i stranice proizvoda i povezujemo plaćanje. Provjeravamo svaki korak od pretrage do narudžbine.','Razgovarajmo o prodavnici'],
+      ['Veb aplikacije','Korisnički portali, interni sistemi i SaaS proizvodi sa korisničkim ulogama, plaćanjem i administratorskim panelom.','Razgovarajmo o aplikaciji']
+    ],
+    extrasTitle:'Šta još preuzimamo na sebe',
+    extras:[
+      ['Integracije','Povezujemo CRM, baze podataka i druge servise preko API-ja.'],
+      ['AI asistent','Odgovara posjetiocima na osnovu vaših materijala i prosljeđuje upite vašem timu.'],
+      ['Pokretanje i prenos','Podešavamo hosting i domen i prenosimo stari sajt.'],
+      ['Bezbjednost','SSL, zaštitni zid i rezervne kopije za svaki sajt.'],
+      ['Analitika i tehnički SEO','Podešavamo praćenje konverzija, brzinu učitavanja, strukturirane podatke i preusmjeravanja.'],
+      ['Podrška','Ažuriranja, ispravke i nove funkcije nakon objave.']
     ],
     team:'Naš tim',
     teamLead:'Izaberite s kim želite da radite na projektu. Nije obavezno: upit možete poslati i bez izbora.',
@@ -148,13 +180,25 @@ const translations={
       }
     ],
     process:'Kako radimo',
-    about:'Mi smo veb studio. Prvo utvrđujemo šta posjetilac treba da uradi na sajtu. Zatim pravimo prototip, osmišljavamo vizuelni stil i koristimo animaciju da istaknemo ono što je važno.',
+    about:'Mi smo veb studio. Prvo utvrđujemo šta posjetilac treba da uradi na sajtu.',
+    steps:[
+      ['Zadatak','Razgovaramo o cilju sajta i šaljemo vam tehničku specifikaciju.'],
+      ['Dizajn','Pravimo prototip i vizuelni stil. Animacijom ističemo ono što je važno.'],
+      ['Izrada','Pravimo stranice i unosimo sadržaj. Napredak možete da pratite na probnoj verziji.'],
+      ['Objava','Provjeravamo mobilnu verziju, obrasce i linkove, a zatim objavljujemo sajt.']
+    ],
+    questions:'Česta pitanja',
     faq:[
-      ['Šta je potrebno za početak?','Recite nam nešto o kompaniji, publici i cilju sajta. Ako imate vizuelni identitet, fotografije ili primjere sajtova, dodajte linkove u upit.'],
-      ['Kako izgleda pokretanje sajta?','Dogovaramo strukturu i dizajn, pravimo stranice i unosimo sadržaj. Prije objave provjeravamo mobilnu verziju, obrasce i linkove.']
+      ['Šta je potrebno za početak?','Recite nam nešto o kompaniji, publici i cilju sajta. Ako imate vizuelni identitet, dizajn u Figmi ili primjere sajtova, dodajte linkove u upit.'],
+      ['Koliko će to trajati?','Za odredišnu stranicu treba 2–4 nedjelje, a za sajt kompanije 5–8 nedjelja. Prodavnice i veb aplikacije radimo u fazama, 2–6 mjeseci.'],
+      ['Šta ako se zadatak promijeni u toku rada?','Obim posla utvrđujemo prije početka. Sve novo prvo procjenjujemo u pisanoj formi.'],
+      ['Kome pripada sajt?','Vama. Kod, domen i hosting glase na vas. Sadržaj možete da mijenjate bez nas, a drugom timu možete da pređete u svakom trenutku.'],
+      ['Šta se dešava nakon objave?','Tokom perioda podrške besplatno ispravljamo greške u svom radu. Poslije toga možemo da nastavimo da ažuriramo i razvijamo sajt.'],
+      ['Preuzimate li sajt koji je radio neko drugi?','Da. Analiziramo ga, kažemo vam šta smo našli i otklanjamo probleme.'],
+      ['Pišete li tekstove i dizajnirate li logotipe?','Ne, to je posao za specijaliste. Reći ćemo vam kome da se obratite.']
     ],
     start:'Imate projekat',partner:'Vaš partner na projektu',change:'Promijeni',unselect:'Ukloni partnera',
-    kind:'Kakav sajt vam treba?',kinds:['Odredišna stranica','Sajt kompanije','Onlajn prodavnica','Još ne znam'],
+    kind:'Kakav sajt vam treba?',kinds:['Odredišna stranica','Sajt kompanije','Onlajn prodavnica','Veb aplikacija','Još ne znam'],
     request:'O projektu',hint:'Čime se kompanija bavi, čemu sajt služi, linkovi do primjera.',contact:'Vaš email',
     label:'Opišite projekat. Odgovorićemo vam mejlom.',
     send:'Pošalji upit →',email:'Otvori e-poštu ↗',copy:'Kopiraj tekst',top:'Na vrh ↑',
@@ -201,7 +245,17 @@ const translations={
     offers:[
       ['Landingpages','Wir präsentieren Ihr Produkt auf einer Seite, zeigen Beispiele, beantworten Fragen und führen Besucher zur Anfrage.','Landingpage besprechen'],
       ['Firmenwebsites','Wir verknüpfen Ihre Leistungen mit passenden Projekten. So finden Besucher die richtige Ansprechperson oder können ein Angebot anfordern.','Firmenwebsite besprechen'],
-      ['Onlineshops','Wir gestalten Katalog, Filter und Produktseiten. Vom ersten Suchbegriff bis zur Bestellung prüfen wir jeden Schritt.','Onlineshop besprechen']
+      ['Onlineshops','Wir gestalten Katalog, Filter und Produktseiten und binden die Zahlung ein. Vom ersten Suchbegriff bis zur Bestellung prüfen wir jeden Schritt.','Onlineshop besprechen'],
+      ['Web-Apps','Kundenportale, interne Tools und SaaS-Produkte mit Benutzerrollen, Zahlungen und Adminbereich.','Web-App besprechen']
+    ],
+    extrasTitle:'Was wir außerdem übernehmen',
+    extras:[
+      ['Integrationen','Wir binden CRM, Datenbanken und andere Dienste per API an.'],
+      ['KI-Assistent','Beantwortet Besucherfragen anhand Ihrer Inhalte und leitet Anfragen an Ihr Team weiter.'],
+      ['Launch und Umzug','Wir richten Hosting und Domain ein und ziehen Ihre alte Website um.'],
+      ['Sicherheit','SSL, Firewall und Backups für jede Website.'],
+      ['Analyse und technisches SEO','Wir kümmern uns um Conversion-Tracking, Ladezeit, strukturierte Daten und Weiterleitungen.'],
+      ['Support','Updates, Fehlerbehebung und neue Funktionen nach dem Launch.']
     ],
     team:'Unser Team',
     teamLead:'Wählen Sie, mit wem Sie am Projekt arbeiten möchten. Das ist optional: Sie können Ihre Anfrage auch ohne Auswahl senden.',
@@ -226,13 +280,25 @@ const translations={
       }
     ],
     process:'Unser Ablauf',
-    about:'Wir sind ein Webstudio. Zuerst klären wir, was Besucher auf Ihrer Website tun sollen. Dann erstellen wir einen Prototyp, entwickeln den visuellen Stil und setzen Animationen dort ein, wo sie den Blick auf das Wesentliche lenken.',
+    about:'Wir sind ein Webstudio. Zuerst klären wir, was Besucher auf Ihrer Website tun sollen.',
+    steps:[
+      ['Briefing','Wir besprechen das Ziel der Website und schicken Ihnen ein technisches Konzept.'],
+      ['Design','Wir erstellen Prototyp und visuellen Stil. Animationen lenken den Blick auf das Wesentliche.'],
+      ['Umsetzung','Wir bauen die Seiten und pflegen die Inhalte ein. Den Fortschritt sehen Sie in einer Testversion.'],
+      ['Launch','Wir prüfen mobile Ansicht, Formulare und Links. Dann geht die Website online.']
+    ],
+    questions:'Häufige Fragen',
     faq:[
-      ['Was brauchen Sie für den Start?','Erzählen Sie uns von Ihrem Unternehmen, Ihrer Zielgruppe und dem Ziel der Website. Verlinken Sie gerne Ihr Corporate Design, Fotos oder Websites, die Ihnen gefallen.'],
-      ['Wie geht die Website online?','Wir stimmen Struktur und Design mit Ihnen ab, bauen die Seiten und pflegen die Inhalte ein. Vor dem Start prüfen wir die mobile Ansicht, die Formulare und alle Links.']
+      ['Was brauchen Sie für den Start?','Erzählen Sie uns von Ihrem Unternehmen, Ihrer Zielgruppe und dem Ziel der Website. Verlinken Sie gerne Ihr Corporate Design, einen Figma-Entwurf oder Websites, die Ihnen gefallen.'],
+      ['Wie lange dauert das?','Eine Landingpage dauert 2–4 Wochen, eine Firmenwebsite 5–8 Wochen. Onlineshops und Web-Apps entstehen schrittweise in 2–6 Monaten.'],
+      ['Und wenn sich unterwegs etwas ändert?','Den Umfang legen wir vor Beginn fest. Für alles Neue erhalten Sie zuerst eine schriftliche Schätzung.'],
+      ['Wem gehört die Website?','Ihnen. Code, Domain und Hosting laufen auf Ihren Namen. Inhalte können Sie ohne uns ändern und jederzeit zu einem anderen Team wechseln.'],
+      ['Was passiert nach dem Launch?','In der Supportphase beheben wir Fehler in unserer Arbeit kostenlos. Danach können wir die Website weiter pflegen und ausbauen.'],
+      ['Übernehmen Sie Websites, die andere gebaut haben?','Ja. Wir prüfen die Website, sagen Ihnen, was wir gefunden haben, und beheben die Probleme.'],
+      ['Schreiben Sie Texte und gestalten Logos?','Nein, das ist Sache von Spezialisten. Wir sagen Ihnen gerne, an wen Sie sich wenden können.']
     ],
     start:'Projekt besprechen',partner:'Ihr Projektpartner',change:'Ändern',unselect:'Partner entfernen',
-    kind:'Was für eine Website brauchen Sie?',kinds:['Landingpage','Firmenwebsite','Onlineshop','Weiß ich noch nicht'],
+    kind:'Was für eine Website brauchen Sie?',kinds:['Landingpage','Firmenwebsite','Onlineshop','Web-App','Weiß ich noch nicht'],
     request:'Über das Projekt',hint:'Was Ihr Unternehmen macht, wofür die Website gedacht ist, Links zu Beispielen.',contact:'Ihre E-Mail-Adresse',
     label:'Beschreiben Sie Ihr Projekt. Wir antworten per E-Mail.',
     send:'Anfrage senden →',email:'E-Mail öffnen ↗',copy:'Text kopieren',top:'Nach oben ↑',

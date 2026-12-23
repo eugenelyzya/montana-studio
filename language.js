@@ -19,6 +19,13 @@ const studioLanguage=(()=>{
     const h=one(selector),mark=h.querySelector('em'),original=h.firstChild.textContent
     apply.push(locale=>h.replaceChildren(locale[key]??original,mark))
   }
+  // A list of short titles, each with one paragraph.
+  function pairs(selector,title,get){
+    all(selector).forEach((el,i)=>{
+      bind(el.querySelector(title),l=>get(l)[i][0])
+      bind(el.querySelector('p'),l=>get(l)[i][1])
+    })
+  }
 
   bind(one('title'),l=>l.title)
   all('header nav a').forEach((el,i)=>bind(el,l=>l.nav[i]))
@@ -47,11 +54,13 @@ const studioLanguage=(()=>{
   })
   heading('#services h2','services')
   bind(one('#services .lead'),l=>l.servicesLead)
-  all('#services .grid > div').forEach((el,i)=>{
+  all('#services .grid > div,#services .wide').forEach((el,i)=>{
     bind(el.querySelector('h3'),l=>l.offers[i][0])
     bind(el.querySelector('p'),l=>l.offers[i][1])
     bind(el.querySelector('.pill').firstChild,l=>l.offers[i][2]+' ')
   })
+  bind(one('.extras-title'),l=>l.extrasTitle)
+  pairs('.extras li','strong',l=>l.extras)
   heading('#partner-heading','team')
   bind(one('#partners .lead'),l=>l.teamLead)
   all('.partner').forEach((el,i)=>{
@@ -64,10 +73,9 @@ const studioLanguage=(()=>{
   })
   heading('#about h2','process')
   bind(one('#about > p'),l=>l.about)
-  all('#about details').forEach((el,i)=>{
-    bind(el.querySelector('summary'),l=>l.faq[i][0])
-    bind(el.querySelector('p'),l=>l.faq[i][1])
-  })
+  pairs('.steps li','h3',l=>l.steps)
+  heading('#questions h2','questions')
+  pairs('#questions details','summary',l=>l.faq)
   heading('#brief h2','start')
   bind(one('#selected-partner small'),l=>l.partner)
   bind(one('#selected-partner a'),l=>l.change)
