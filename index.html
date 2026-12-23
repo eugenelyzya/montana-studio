@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montana Studio — дизайн и разработка сайтов</title>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=1c2a44f">
 <header id="top"><a class="logo" href="#top">Montana Studio</a><nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav><a class="pill" href="#brief">Обсудить проект　↗</a></header>
 <main>
 <div class="stage"><canvas class="waves" aria-hidden="true"></canvas>
@@ -56,6 +56,6 @@ const field=document.querySelector('textarea'),statusLine=document.querySelector
 field.value='Тип сайта — '+String.fromCharCode(10)+'О компании — '+String.fromCharCode(10)+'Цель сайта — '+String.fromCharCode(10)+'Ссылки и примеры — '
 field.oninput=()=>statusLine.textContent=''
 document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);statusLine.textContent='Заявка скопирована.'}catch{field.select();statusLine.textContent='Скопируйте выделенный текст вручную.'}}
-</script><script src="motion.js"></script></html>
+</script><script src="motion.js?v=1c2a44f"></script></html>
 
 
