@@ -257,3 +257,6 @@ h2 i{display:inline-block;font-style:normal;animation:ripple 5.6s ease-in-out va
  .tunnel,.liquid,.speech,.badge{transform:none!important;translate:none!important}
  .screens .case[data-slot="0"]{transform:none}
 }
+#delivery:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#delivery .pill{background:var(--black);color:var(--cream);border:1px solid var(--line)}
+#delivery .pill:hover{border-color:var(--accent)}

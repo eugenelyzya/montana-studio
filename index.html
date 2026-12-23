@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montana Studio — дизайн и разработка сайтов</title>
-<link rel="stylesheet" href="studio.css?v=depth-01">
+<link rel="stylesheet" href="studio.css?v=brief-02">
 <header id="top"><a class="logo" href="#top">Montana Studio</a><nav><a href="#about">Студия</a><a href="#services">Услуги</a><a href="#works">Работы</a></nav><a class="pill" href="#brief">Обсудить проект　↗</a></header>
 <main>
 <div class="stage"><div class="tunnel" aria-hidden="true"></div>
@@ -50,12 +50,48 @@
 <section id="about"><h2>Montana Studio<em>.</em></h2><p>Мы — веб-студия. Начинаем с того, что должен сделать человек на сайте. Затем собираем прототип, продумываем визуальный стиль и добавляем анимацию там, где она помогает заметить главное.</p>
 <details><summary>Что нужно для старта?</summary><p>Расскажите о компании, аудитории и цели сайта. Если есть фирменный стиль, фотографии или примеры сайтов, добавьте ссылки в заявку.</p></details>
 <details><summary>Как проходит запуск?</summary><p>Согласуем структуру и дизайн, собираем страницы и наполняем их контентом. Перед запуском проверяем мобильную версию, формы и ссылки.</p></details></section>
-<section id="brief"><h2>Начнём проект<em>?</em></h2><label for="request">Дополните заявку и скопируйте её для отправки в мессенджере.</label><textarea id="request"></textarea><button class="pill" id="copy">Скопировать заявку ↗</button><output id="status"></output></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="#top">Наверх ↑</a></footer>
+<section id="brief"><h2>Начнём проект<em>?</em></h2><label for="request">Расскажите о проекте. На следующем шаге выберите приложение и получателя.</label><textarea id="request"></textarea><button class="pill" id="send" type="button">Отправить заявку ↗</button>
+<div id="delivery" hidden><a id="email" class="pill">Открыть письмо ↗</a> <button type="button" class="pill" id="copy">Скопировать текст</button></div>
+<output id="status" aria-live="polite"></output></section></main><footer><a class="logo" href="#top">Montana Studio</a><a href="#top">Наверх ↑</a></footer>
 <script>
-const field=document.querySelector('textarea'),statusLine=document.querySelector('output')
-field.value='Тип сайта — '+String.fromCharCode(10)+'О компании — '+String.fromCharCode(10)+'Цель сайта — '+String.fromCharCode(10)+'Ссылки и примеры — '
-field.oninput=()=>statusLine.textContent=''
-document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);statusLine.textContent='Заявка скопирована.'}catch{field.select();statusLine.textContent='Скопируйте выделенный текст вручную.'}}
+const field=document.querySelector('#request')
+const statusLine=document.querySelector('#status')
+const delivery=document.querySelector('#delivery')
+const email=document.querySelector('#email')
+const subject='Заявка на проект — Montana Studio'
+field.value=['Тип сайта — ','О компании — ','Цель сайта — ','Ссылки и примеры — '].join('\n')
+field.oninput=()=>{
+  statusLine.textContent=''
+  delivery.hidden=true
+}
+document.querySelector('#send').onclick=async()=>{
+  const text=field.value.trim()
+  statusLine.textContent=''
+  delivery.hidden=true
+  if(!text){
+    statusLine.textContent='Расскажите немного о проекте перед отправкой.'
+    field.focus()
+    return
+  }
+  if(navigator.share){
+    try{
+      await navigator.share({title:subject,text})
+      return
+    }catch(error){
+      if(error.name==='AbortError')return
+    }
+  }
+  email.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text)
+  delivery.hidden=false
+  statusLine.textContent='Укажите получателя в письме или вставьте текст в мессенджер.'
+}
+document.querySelector('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(field.value)
+    statusLine.textContent='Текст скопирован. Вставьте его в сообщение.'
+  }catch{
+    field.select()
+    statusLine.textContent='Скопируйте выделенный текст вручную.'
+  }
+}
 </script><script src="motion.js?v=depth-01"></script><script src="chrome-art.js?v=depth-01"></script></html>
-
-
