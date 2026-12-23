@@ -159,7 +159,7 @@ const observer = new IntersectionObserver(entries=>{
 document.querySelectorAll('.stage,.strip,section').forEach(el=>observer.observe(el))
 
 // The portrait is the visual anchor. Only surrounding layers move.
-const still=matchMedia('(prefers-reduced-motion: reduce)')
+const still=studioMotion
 const stage=document.querySelector('.stage')
 const tunnel=stage.querySelector('.tunnel')
 const face=stage.querySelector('.liquid')
@@ -242,6 +242,11 @@ function follow(element,apply){
     })
   },{passive:true})
   element.addEventListener('pointerleave',()=>{
+    cancelAnimationFrame(nextFrame)
+    nextFrame=0
+    apply(0,0)
+  })
+  still.addEventListener('change',()=>{
     cancelAnimationFrame(nextFrame)
     nextFrame=0
     apply(0,0)

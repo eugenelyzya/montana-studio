@@ -239,7 +239,7 @@ function initChrome(grid){
   gl.enable(gl.DEPTH_TEST)
   gl.clearColor(0,0,0,0)
   const views=cards.map((card,i)=>({t:[4.25,2.94,3.42][i],rx:0,ry:0,x:0,y:0,hover:false}))
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  const reduce=studioMotion
   let frame=0,visible=false,previous=0
   function start(){
     if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(render)

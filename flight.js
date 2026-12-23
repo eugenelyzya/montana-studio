@@ -7,7 +7,7 @@
   if(!ctx)return
   const send=brief.querySelector('#send')
   const input=brief.querySelector('textarea')
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced=studioMotion
   const {sin,cos,PI}=Math, tau=PI*2
   const clamp=n=>Math.max(0,Math.min(1,n))
   const smooth=n=>clamp(n)**2*(3-2*clamp(n))
@@ -27,10 +27,17 @@
     ['#1c0b3b','#7533ba','#ebcdff','#9b45ef','#390c75','#bb75ff','#fff4ff','#8a4cff'],
     ['#071a36','#2679b4','#d2ffff','#73e3ff','#163351','#7f91cd','#f1ffff','#59cdf8']
   ]
-  let finish
+  let finish,travelling=false
   brief.addEventListener('partner:finish',e=>{
     finish=finishes[e.detail]
+    travelling=document.body.classList.contains('to-brief')
     pulse=t
+    // Hold one frame on the way down, then resume the assembly at the form.
+    if(travelling)paint()
+    else start()
+  })
+  brief.addEventListener('partner:arrive',()=>{
+    travelling=false
     start()
   })
   const drops=Array.from({length:43},(_,i)=>{
@@ -55,32 +62,34 @@
     for(const p of pts)ctx.lineTo(p[0],p[1])
     if(close)ctx.closePath()
   }
-  function bead(a,b,r,alpha=1){
-    if(r<.002||alpha<=0)return
-    const shine=ctx.createRadialGradient(a-.34*r,b-.45*r,0,a,b,r)
+  const sprite=document.createElement('canvas')
+  sprite.width=sprite.height=64
+  const metal=sprite.getContext('2d')
+  if(metal){
+    const shine=metal.createRadialGradient(21,18,0,32,32,32)
     ;['#fff','#bcffe2','#575195','#261339','#9861ff','#cefff1'].forEach((c,i)=>shine.addColorStop([0,.16,.42,.62,.86,1][i],c))
+    metal.fillStyle=shine
+    metal.beginPath()
+    metal.arc(32,32,32,0,tau)
+    metal.fill()
+  }
+  function bead(a,b,r,alpha=1){
+    if(!metal||r<.002||alpha<=0)return
     ctx.globalAlpha=alpha
-    ctx.fillStyle=shine
-    ctx.beginPath()
-    ctx.arc(a,b,r,0,tau)
-    ctx.fill()
+    ctx.drawImage(sprite,a-r,b-r,2*r,2*r)
     ctx.globalAlpha=1
   }
   function orbit(k){
-    const points=[]
     const slant=-.23+.12*sin(t*.28+k*.6)
-    for(let j=0;j<=112;j++){
-      const a=tau*j/112
-      const u=(1.23+k*.08)*cos(a),v=(.53+.082*k)*sin(a)
-      points.push([u*cos(slant)-v*sin(slant),u*sin(slant)+v*cos(slant)])
-    }
-    path(points)
+    const rx=1.23+k*.08,ry=.53+.082*k
+    ctx.beginPath()
+    ctx.ellipse(0,0,rx,ry,slant,0,tau)
     ctx.strokeStyle=k%2?'#be8bf833':'#96ffda30'
     ctx.lineWidth=.0046
     ctx.stroke()
-    const j=Math.floor((t*3+33*k)%112)
-    const pos=lerp(points[j],points[j+1],(t*3+33*k)%1)
-    bead(...pos,k%2?.032:.046)
+    const angle=tau*(t*3+33*k)/112
+    const u=rx*cos(angle),v=ry*sin(angle)
+    bead(u*cos(slant)-v*sin(slant),u*sin(slant)+v*cos(slant),k%2?.032:.046)
   }
   function trail(u){
     if(u<=0||u>1.25)return
@@ -173,7 +182,7 @@
       const a=i*2.4+t*.21
       bead(cos(a)*(1.12+.12*sin(i)),.76*sin(a)-.18*cos(a),.025+.016*(i%4))
     }
-    if(t<1.25||passed){
+    if((t<1.25&&!reduced.matches)||passed){
       drops.forEach(({angle,r,delay,target},i)=>{
         const k=passed?smooth((check-delay)/.55):smooth((t-delay)/.8)
         const dest=passed?(i<15?lerp([-.45,0],[-.12,.3],i/15):lerp([-.12,.3],[.51,-.4],(i-15)/27)):project(target)
@@ -191,11 +200,11 @@
     }
   }
   function start(){
-    if(active&&!document.hidden&&!frame)frame=requestAnimationFrame(render)
+    if(active&&!travelling&&!document.hidden&&!frame)frame=requestAnimationFrame(render)
   }
   function render(now){
     frame=0
-    if(!active||document.hidden)return
+    if(!active||travelling||document.hidden)return
     if(!reduced.matches&&now-last<32){start();return}
     const dt=Math.min((now-last)/1000,.065)
     last=now
@@ -207,7 +216,7 @@
     if(!reduced.matches)start()
   }
   brief.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||reduced.matches)return
+    if(e.pointerType!=='mouse'||reduced.matches||travelling)return
     const box=brief.getBoundingClientRect()
     aimX=(e.clientX-box.left)/box.width-.5
     aimY=(e.clientY-box.top)/box.height-.5

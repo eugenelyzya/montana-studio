@@ -5,30 +5,47 @@
   const team=document.querySelector('.partners')
   const brief=document.querySelector('#brief')
   const selected=document.querySelector('#selected-partner')
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let timer
+  const reduced=studioMotion
+  let settleTimer,selectedCard
+  function settle(){
+    clearTimeout(settleTimer)
+    document.removeEventListener('scroll',onScroll)
+    document.removeEventListener('scrollend',settle)
+    document.body.classList.remove('to-brief')
+    selectedCard?.classList.remove('picking')
+    team.querySelectorAll('figure:not(.live)').forEach(fig=>prepare.observe(fig))
+    brief.dispatchEvent(new Event('partner:arrive'))
+  }
+  function onScroll(){
+    clearTimeout(settleTimer)
+    settleTimer=setTimeout(settle,150)
+  }
   team.addEventListener('partner:select',event=>{
     event.preventDefault()
-    clearTimeout(timer)
+    clearTimeout(settleTimer)
+    selectedCard?.classList.remove('picking')
     const index=event.detail, card=cards[index]
     const color=getComputedStyle(card).getPropertyValue('--aura')
+    selectedCard=card
+    if(!reduced.matches){
+      // Avoid building offscreen portraits or animating entire cards during the scroll.
+      prepare.disconnect()
+      document.body.classList.add('to-brief')
+      card.classList.add('picking')
+      document.addEventListener('scroll',onScroll,{passive:true})
+      document.addEventListener('scrollend',settle)
+      settleTimer=setTimeout(settle,1600)
+    }
     brief.dataset.partner=index
     brief.style.setProperty('--partner-color',color)
     selected.querySelector('img').src=card.querySelector('img').src
     selected.querySelector('strong').textContent=card.querySelector('h3').textContent
     selected.hidden=false
     brief.dispatchEvent(new CustomEvent('partner:finish',{detail:index}))
-    function reveal(){
-      team.classList.remove('picking')
-      cards.forEach(c=>c.classList.remove('picking'))
-      if(location.hash!=='#brief')history.pushState(null,'','#brief')
-      brief.focus({preventScroll:true})
-      brief.scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
-    }
-    if(reduced.matches){reveal();return}
-    team.classList.add('picking')
-    cards.forEach(c=>c.classList.toggle('picking',c===card))
-    timer=setTimeout(reveal,920)
+    if(location.hash!=='#brief')history.pushState(null,'','#brief')
+    brief.focus({preventScroll:true})
+    brief.scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+    if(reduced.matches)settle()
   })
 
   const paths=[
@@ -234,7 +251,11 @@
       prepare.unobserve(fig)
       const img=fig.querySelector('img')
       img.loading='eager'
-      img.decode().then(()=>compose(fig,img,cards.indexOf(fig.parentElement)))
+      img.decode().then(()=>{
+        if(!fig.classList.contains('live')&&!document.body.classList.contains('to-brief')){
+          compose(fig,img,cards.indexOf(fig.parentElement))
+        }
+      })
         .catch(()=>{ /* Keep the original photo when decoding is unavailable. */ })
     }
   },{rootMargin:'420px 0px'})
@@ -247,7 +268,7 @@
     visibility.observe(fig)
     let frame=0,x=0,y=0,bounds
     card.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse'||reduced.matches)return
+      if(e.pointerType!=='mouse'||reduced.matches||document.body.classList.contains('to-brief'))return
       x=e.pageX
       y=e.pageY
       if(frame)return
