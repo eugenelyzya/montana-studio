@@ -111,11 +111,11 @@
     status('sending')
     flight('launch')
     try{
-      const res=await fetch('https://formsubmit.co/ajax/'+recipient,{
+      const res=await fetch('https://shipmyform.com/to/'+recipient,{
         method:'POST',headers:{Accept:'application/json'},body,signal:controller.signal
       })
       const data=await res.json()
-      if(!res.ok||String(data.success)!=='true'||/activat|confirm your email/i.test(data.message))throw Error('Unconfirmed')
+      if(!res.ok||data.ok!==true)throw Error('Unconfirmed')
       status('shared')
       flight('handoff')
     }catch{
